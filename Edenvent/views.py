@@ -97,7 +97,7 @@ ITEMS = [
      "options": [
          {"name": "Blue Plastic Wine Glasses", "price": 0.5, "image": "Blue Plastic Wine Glasses.png"},
          {"name": "Pink Plastic Wine Glasses", "price": 0.5, "image": "Pink Plastic Wine Glasses.png"}]},
-    {"name": "Round Beaded Charger Plate", "price": 0.5, "category": "Tableware & Drinkware", "image": "Round Beaded Charger plate.png",
+    {"name": "Round Beaded Charger Plate", "price": 0.5, "category": "Tableware & Drinkware", "image": "Round Beaded Charger Plate.png",
      "options": [
               {"name": "Gold Round Beaded Rim Plastic Charger Plate", "price": 0.5, "image": "Gold Round Beaded Rim Plastic Charger Plate.png"},
               {"name": "Silver Round Beaded Rim Plastic Charger Plate", "price": 0.5, "image": "Silver Round Beaded Rim Plastic Charger Plate.png"}]},
