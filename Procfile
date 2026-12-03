@@ -1,1 +1,1 @@
-web: gunicorn EdenParadise.wsgi --bind 0.0.0.0:$PORT
+web: sh start.sh
