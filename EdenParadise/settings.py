@@ -21,15 +21,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-#SECRET_KEY = "django-insecure-lw$fynehar%gp4r8%e78&e3_4#mc1%%6ayid7&ain@s88356-3"
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
+SECRET_KEY = os.environ.get('SECRET_KEY', "django-insecure-lw$fynehar%gp4r8%e78&e3_4#mc1%%6ayid7&ain@s88356-3")
+# SECRET_KEY = os.environ.get("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 #DEBUG = True
-DEBUG = False
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = ["*"]
+CSRF_TRUSTED_ORIGINS = ["https://web-production-bfab358e.up.railway.app",]
 
 
 # Application definition
@@ -145,8 +145,8 @@ STATIC_ROOT = BASE_DIR / "stacticfiles"
 
 
 
-EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")          # the address emails are sent FROM
-EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")  # its app password (see below)
+# EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")          # the address emails are sent FROM
+# EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")  # its app password (see below)
 
 
 if os.environ.get("EMAIL_HOST_USER"):
@@ -156,8 +156,8 @@ if os.environ.get("EMAIL_HOST_USER"):
     EMAIL_HOST = "smtp.gmail.com"        # Gmail. For another provider, use its SMTP address
     EMAIL_PORT = 587
     EMAIL_USE_TLS = True
-    EMAIL_HOST_USER = os.environ.get["EMAIL_HOST_USER"]          # the address emails are sent FROM
-    EMAIL_HOST_PASSWORD = os.environ.get["EMAIL_HOST_PASSWORD"]  # its app password (see below)    
+    EMAIL_HOST_USER = os.environ.get["edenparadisedesign@gmail.com"]          # the address emails are sent FROM
+    EMAIL_HOST_PASSWORD = os.environ.get["hjro yzoc krep kfww"]  # its app password (see below)    
     DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
     
 # else:
