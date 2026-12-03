@@ -1,0 +1,70 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Delivery{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+
+    <form method="post" class="order-form checkout-form" id="delivery-form" novalidate>
+      {% csrf_token %}
+
+      <div class="order-head">
+        {% include "Edenvent/_steps.html" %}
+        <button class="btn btn-primary" type="submit">Continue to Review</button>
+      </div>
+
+      {% if errors %}
+      <ul class="form-errors" role="alert">
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+
+      <p class="lead">Select how you would like to receive your items.</p>
+
+      <div class="pay-options method-options">
+        <label class="pay-option">
+          <input type="radio" name="method" value="ship" {% if d.method == 'ship' %}checked{% endif %}>
+          <span><strong>Ship</strong></span>
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="method" value="delivery" {% if d.method == 'delivery' %}checked{% endif %}>
+          <span><strong>Delivery</strong></span>
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="method" value="pickup" {% if d.method == 'pickup' %}checked{% endif %}>
+          <span><strong>Pick Up</strong></span>
+        </label>
+      </div>
+
+      <div id="address-box">
+        <label>Address
+          <input type="text" name="event_address" value="{{ d.event_address }}"
+                 placeholder="Street, City, State ZIP" autocomplete="street-address">
+        </label>
+      </div>
+
+      <label>Additional Delivery Info/Notes
+        <textarea name="delivery_notes" rows="3">{{ d.delivery_notes }}</textarea>
+      </label>
+
+      <p class="muted"><a href="{% url 'cart' %}">&larr; Back to order</a></p>
+    </form>
+
+    {% include "Edenvent/_hours.html" %}
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("delivery-form"), box = document.getElementById("address-box");
+  function show() {
+    var chosen = form.querySelector("input[name=method]:checked");
+    box.style.display = (chosen && chosen.value !== "pickup") ? "block" : "none";
+  }
+  form.addEventListener("change", show);
+  show();
+})();
+</script>
+{% endblock %}

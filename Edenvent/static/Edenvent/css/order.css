@@ -1,0 +1,182 @@
+/* Eden Paradise ordering pages + cart icon. Linked from base.html AFTER style.css. */
+
+
+/* Checkout layout */
+.checkout-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
+.checkout-grid h3 { margin: 0 0 .8rem; font-family: Georgia, serif; color: #143528; }
+.checkout-form h3:not(:first-child) { margin-top: 1.4rem; }
+.checkout-form label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 1rem; }
+.checkout-form input[type="text"], .checkout-form input[type="email"], .checkout-form input[type="tel"] {
+  display: block; width: 100%; margin-top: .3rem; padding: .65rem .75rem; font: inherit;
+  border: 1px solid #cfc6b2; border-radius: 10px; background: #fff;
+}
+.checkout-form .hint { display: block; margin-top: .35rem; min-height: 1.1em; font-size: .82rem; font-weight: 500; color: #1f4d3a; }
+.cart-table small, .totals small { color: #5d6a63; font-weight: 400; }
+
+/* Zelle / Cash App choice */
+.checkout-form .pay-options { display: grid; gap: .6rem; margin-bottom: 1rem; }
+.checkout-form label.pay-option {
+  display: flex !important; flex-direction: row; align-items: center; gap: .8rem;
+  margin: 0 !important; padding: .8rem 1rem; border: 2px solid #e3dccd; border-radius: 12px;
+  cursor: pointer; background: #fff; font-weight: 400;
+}
+.checkout-form label.pay-option input[type="radio"] {
+  flex: none; width: 1.1rem !important; height: 1.1rem; margin: 0 !important; padding: 0; accent-color: #1f4d3a;
+}
+.checkout-form label.pay-option span { display: flex; flex-direction: column; text-align: left; }
+.checkout-form label.pay-option strong { font-size: 1rem; color: #143528; }
+.checkout-form label.pay-option small { color: #5d6a63; font-size: .82rem; }
+.checkout-form label.pay-option:has(input:checked) { border-color: #c19a4b; background: #fbf6e8; }
+
+/* Payment instructions on the checkout page */
+.pay-panel { margin: 0 0 1.2rem; padding: 1rem 1.1rem; border-radius: 12px; background: #fbf6e8; border: 1px solid #eadfbd; }
+.pay-panel h4 { margin: 0 0 .6rem; font-family: Georgia, serif; color: #143528; font-size: 1.1rem; }
+.pay-steps-list { margin: 0 0 .6rem; padding-left: 1.3rem; text-align: left; }
+.pay-steps-list li { margin-bottom: .45rem; }
+.pay-id { color: #143528; background: #fff; padding: .1rem .5rem; border-radius: 6px; overflow-wrap: anywhere; }
+.pay-ref { white-space: nowrap; }
+.checkout-form button[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* Totals */
+.totals { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+.totals td { padding: .45rem .3rem; font-size: .95rem; }
+.totals .num { text-align: right; white-space: nowrap; }
+.totals .sub td { border-top: 1px solid #e3dccd; font-weight: 600; }
+.totals .grand td { border-top: 2px solid #143528; padding-top: .7rem; font: 700 1.3rem Georgia, serif; color: #1f4d3a; }
+
+/* Order received page */
+.pay-box { text-align: center; margin-bottom: 1.5rem; }
+.ref-label { margin: 0; font-size: .85rem; color: #5d6a63; text-transform: uppercase; letter-spacing: .1em; }
+.ref-badge { display: inline-block; margin: .3rem 0 .8rem; padding: .4rem 1.2rem; background: #e8f0ea; border-radius: 999px; font: 700 1.5rem Georgia, serif; color: #143528; letter-spacing: .05em; }
+.amount-due { font-size: 1.2rem; margin-bottom: 1rem; }
+.amount-due strong { font: 700 2rem Georgia, serif; color: #1f4d3a; }
+
+/* Office hours */
+.hours { margin-top: 1.5rem; }
+.hours h3 { margin: 0 0 .7rem; font-family: Georgia, serif; color: #143528; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.hours-badge { font: 600 .75rem system-ui, sans-serif; padding: .2rem .65rem; border-radius: 999px; }
+.hours-badge:empty { display: none; }
+.hours-badge.is-open { background: #e8f0ea; color: #1f4d3a; }
+.hours-badge.is-closed { background: #f3e9e6; color: #7a3b2e; }
+.hours-table { width: 100%; max-width: 420px; border-collapse: collapse; }
+.hours-table td { padding: .35rem .3rem; font-size: .92rem; border-bottom: 1px solid #efe9db; }
+.hours-table td:last-child { text-align: right; white-space: nowrap; }
+.hours-table tr.today td { font-weight: 700; color: #143528; background: #fbf6e8; }
+
+@media (max-width: 800px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Step header: Order - Delivery - Review & Submit */
+.order-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.stepper { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem; font: 700 clamp(1.6rem, 4vw, 2.4rem) Georgia, serif; color: #9aa59f; }
+.stepper i { font-style: normal; font-weight: 400; color: #c8cfcb; }
+.stepper .on { color: #143528; }
+.lead { font-weight: 700; margin: 0 0 1rem; }
+
+.order-form label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 1rem; }
+.order-form input[type="text"], .order-form input[type="email"], .order-form input[type="tel"],
+.order-form input[type="number"], .order-form input[type="date"], .order-form input[type="time"], .order-form textarea {
+  display: block; width: 100%; margin-top: .3rem; padding: .65rem .75rem; font: inherit;
+  border: 1px solid #cfc6b2; border-radius: 10px; background: #fff;
+}
+.order-form textarea { resize: vertical; }
+.order-form h3 { margin: 1.4rem 0 .8rem; font-family: Georgia, serif; color: #143528; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.when { margin-bottom: 1rem; }
+.when-label { display: block; font-weight: 700; font-size: .85rem; }
+.when-inputs { display: grid; grid-template-columns: 1.4fr 1fr; gap: .6rem; }
+
+/* Items on step 1 */
+.order-items { border-top: 1px solid #e3dccd; }
+.order-item { display: flex; align-items: center; gap: 1.2rem; padding: 1rem .2rem; border-bottom: 1px solid #e3dccd; }
+.order-item img { width: 110px; height: 76px; object-fit: cover; border-radius: 8px; flex: none; }
+.order-item .qty-box { width: 84px; flex: none; text-align: center; }
+.order-item .qty-box input { margin: 0 0 .3rem; text-align: center; padding: .5rem; }
+.order-item-name { font-weight: 700; color: #143528; text-decoration: none; }
+.order-form .btn-row { margin-top: 1.2rem; }
+
+/* Delivery step */
+.method-panel { margin: 0 0 1rem; }
+.method-panel p { margin: 0 0 .4rem; }
+
+/* Review step */
+.review-dates { margin: 0 0 1rem; font: 700 1.25rem Georgia, serif; color: #143528; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 2rem; margin-bottom: 1rem; }
+.review-grid h4 { margin: 0 0 .25rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5d6a63; }
+.review-grid p { margin: 0; }
+.review-notes:empty { display: none; }
+.review-item { display: flex; align-items: center; gap: .8rem; }
+.review-item img { width: 64px; height: 44px; object-fit: cover; border-radius: 6px; flex: none; }
+.error-note { color: #b3382c; background: #fdecea; padding: .75rem 1rem; border-radius: 10px; margin: 0 0 1rem; font-weight: 500; }
+
+@media (max-width: 700px) {
+  .row-2 { grid-template-columns: 1fr; gap: 0; }
+  .order-item { flex-wrap: wrap; }
+  .order-item img { width: 100%; height: 140px; }
+}
+.order-form .muted a { color: #1f4d3a; font-weight: 600; }
+
+
+/* Ship / Delivery / Pick Up side by side, like the example */
+.method-options { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+.totals { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+.totals td { padding: .45rem .3rem; font-size: .95rem; }
+.totals .num, .cart-table .num { text-align: right; white-space: nowrap; }
+.totals .grand td { border-top: 2px solid #143528; padding-top: .7rem; font: 700 1.3rem Georgia, serif; color: #1f4d3a; }
+
+/* ---------------- Cart icon (top right of every page) ---------------- */
+.cart-link {
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.6rem; height: 2.6rem; margin-left: .25rem; border-radius: 999px;
+  color: var(--white); text-decoration: none; transition: background .2s;
+}
+.cart-link:hover { background: rgba(255,255,255,.12); }
+.cart-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.cart-link.has-items { color: var(--gold); }
+.cart-link svg { width: 1.6rem; height: 1.6rem; display: block; }
+.cart-badge {
+  position: absolute; top: -.1rem; right: -.1rem; min-width: 1.3rem; height: 1.3rem; padding: 0 .3rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: var(--gold); color: var(--green-dark);
+  font: 700 .75rem/1 "Inter", sans-serif; border: 2px solid var(--green-dark);
+}
+.cart-badge.bump { animation: cart-bump .7s ease-out 1; }
+@keyframes cart-bump {
+  0% { transform: scale(1); } 30% { transform: scale(1.7); } 60% { transform: scale(.9); } 100% { transform: scale(1); }
+}
+.cart-link.bump svg { animation: cart-wiggle .7s ease-out 1; }
+@keyframes cart-wiggle {
+  0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); }
+}
+
+/* "Added to your order" message under the header */
+.cart-toast {
+  position: fixed; top: 4.6rem; right: 1rem; z-index: 60; max-width: min(24rem, calc(100vw - 2rem));
+  display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+  padding: .8rem 1rem; border-radius: 12px; background: var(--green-dark); color: var(--white);
+  border: 1px solid var(--gold); box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  animation: toast-in .35s ease-out 1; transition: opacity .4s, transform .4s;
+}
+.cart-toast.hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.cart-toast p { margin: 0; font-weight: 500; }
+.cart-toast a { color: var(--gold); font-weight: 700; white-space: nowrap; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1050px) {
+  .menu-toggle { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-badge.bump, .cart-link.bump svg, .cart-toast { animation: none; }
+}
+
+/* Cart icon is always white */
+.cart-link, .cart-link:visited, .cart-link:hover, .cart-link.has-items {color: var(--white);}
+
+
+/* Price to sit nicely next to each item */
+
+.order-items-details { flex: 1; }
+.order-items-prices p { margin: .15rem 0 0; font-size: .88rem; color: #5d6a63;}

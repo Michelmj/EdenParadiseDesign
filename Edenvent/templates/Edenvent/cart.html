@@ -1,0 +1,155 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Your Order{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="success" role="status">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    {% if not lines %}
+    <div class="order-head">{% include "Edenvent/_steps.html" %}</div>
+    <p class="center">Your order is empty.</p>
+    <div class="cat-links">
+      <span>Start with:</span>
+      {% for c in categories %}
+      <a class="btn btn-ghost small" href="{% url 'category' c.slug %}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if lines %}
+    <form method="post" class="order-form checkout-form" novalidate>
+      {% csrf_token %}
+
+      <div class="order-head">
+        {% include "Edenvent/_steps.html" %}
+        <button class="btn btn-primary" type="submit" name="action" value="continue">Continue to Delivery</button>
+      </div>
+
+      {% if errors %}
+      <ul class="form-errors" role="alert">
+        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="row-2">
+        <div class="when">
+          <span class="when-label">Order Start*</span>
+          <div class="when-inputs">
+            <input type="date" name="start_date" min="{{ today }}" value="{{ d.start_date }}" aria-label="Order start date">
+            <input type="time" name="start_time" value="{{ d.start_time }}" aria-label="Order start time">
+          </div>
+        </div>
+        <div class="when">
+          <span class="when-label">Order End*</span>
+          <div class="when-inputs">
+            <input type="date" name="end_date" min="{{ today }}" value="{{ d.end_date }}" aria-label="Order end date">
+            <input type="time" name="end_time" value="{{ d.end_time }}" aria-label="Order end time">
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <label>First name
+          <input type="text" name="first_name" value="{{ d.first_name }}" autocomplete="given-name">
+        </label>
+        <label>Last name
+          <input type="text" name="last_name" value="{{ d.last_name }}" autocomplete="family-name">
+        </label>
+      </div>
+      <label>Email
+        <input type="email" name="email" value="{{ d.email }}" autocomplete="email">
+      </label>
+      <label>Phone (optional)
+        <input type="tel" name="phone" value="{{ d.phone }}" autocomplete="tel">
+      </label>
+      <label>Additional Order Info/Notes
+        <textarea name="notes" rows="3">{{ d.notes }}</textarea>
+      </label>
+
+      <h3>Items</h3>
+      <div class="order-items">
+        <!-- Replacing this piece of code 
+        {% for line in lines %}
+        <div class="order-item">
+          <img src="{% static 'Edenvent/images/'|add:line.image %}" alt="{{ line.name }}" loading="lazy">
+          <div class="qty-box">
+            <input type="number" name="qty_{{ line.index }}" min="1" value="{{ line.qty }}" aria-label="Quantity of {{ line.name }}">
+            <button class="link-btn" type="submit" name="action" value="remove-{{ line.index }}">Remove</button>
+          </div>
+          <a class="order-item-name" href="{% url 'item' line.item.slug %}{% if line.option %}?option={{ line.option }}{% endif %}">{{ line.name }}</a>
+        </div>
+        {% endfor %}-->
+
+        {% for line in lines %}
+        <div class="order-item">
+
+          <img
+            src="{% static 'Edenvent/images/'|add:line.image %}"
+            alt="{{ line.name }}"
+            loading="lazy"
+          >
+
+          <div class="order-item-details">
+            <a class="order-item-name"
+              href="{% url 'item' line.item.slug %}{% if line.option %}?option={{ line.option }}{% endif %}">
+              {{ line.name }}
+            </a>
+
+            {% if show_prices %}
+            <div class="order-item-prices">
+              <p>Unit Price: ${{ line.unit_price|floatformat:2 }}</p>
+              <p>Line Total: ${{ line.line_total|floatformat:2 }}</p>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="qty-box">
+            <input
+              type="number"
+              name="qty_{{ line.index }}"
+              min="1"
+              value="{{ line.qty }}"
+              aria-label="Quantity of {{ line.name }}"
+            >
+
+            <button
+              class="link-btn"
+              type="submit"
+              name="action"
+              value="remove-{{ line.index }}">
+              Remove
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if show_prices %}
+      <table class="totals">
+        <tr><td>Items</td><td class="num">${{ p.items_total|floatformat:2 }}</td></tr>
+        <tr><td>Damage waiver ({{ waiver_percent }}%)</td><td class="num">${{ p.waiver|floatformat:2 }}</td></tr>
+        <tr><td>Sales tax ({{ tax_percent }}%)</td><td class="num">${{ p.tax|floatformat:2 }}</td></tr>
+        <tr class="grand"><td>Subtotal</td>
+          <td class="num">${{ p.subtotal|floatformat:2 }}</td>
+        </tr>
+        <tr><td> This fee does not include delivery and tear down labor! </td></tr>
+      </table>
+      {% endif %}
+      
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="submit" name="action" value="add-more">Add more items to order</button>
+      </div>
+    </form>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

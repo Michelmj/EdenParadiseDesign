@@ -1,0 +1,61 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<div class="panel">
+<div class="container">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-sub">Tell us about your event. We reply within one business day.</p>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p class="success" role="status">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  <div class="contact-grid">
+    <form method="post" class="card form" novalidate>
+      {% csrf_token %}
+      <label>Full name
+        {{ form.name }}
+        {% for e in form.name.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </label>
+      <label>Email
+        {{ form.email }}
+        {% for e in form.email.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </label>
+      <label>Phone (optional)
+        {{ form.phone }}
+        {% for e in form.phone.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </label>
+      <div class="two">
+        <label>Event type
+          {{ form.event_type }}
+          {% for e in form.event_type.errors %}<span class="error">{{ e }}</span>{% endfor %}
+        </label>
+        <label>Event date
+          {{ form.event_date }}
+          {% for e in form.event_date.errors %}<span class="error">{{ e }}</span>{% endfor %}
+        </label>
+      </div>
+      <label>Message
+        {{ form.message }}
+        {% for e in form.message.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </label>
+      <button class="btn btn-primary" type="submit">Send Message</button>
+    </form>
+
+    <aside class="card contact-info">
+      <h3>Get in touch</h3>
+      <p>&#128222; (561) 933-7225</p>
+      <p>&#9993; edenparadisedesign@gmail.com</p>
+      <p>&#128205; 123 Garden Street, Your City</p>
+      <h3>Office Hours</h3>
+      <p>Sunday &ndash; Thursday: 9am &ndash; 5pm<br /> Friday: 9am &ndash; 2pm <br /> Sabbath (closed)</p> 
+    </aside>
+  </div>
+</div>
+</div>
+{% endblock %}

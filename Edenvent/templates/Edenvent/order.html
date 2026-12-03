@@ -1,0 +1,159 @@
+
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Order {{ order.reference }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container narrow">
+    <h2 class="section-title">Order received</h2>
+    <p class="section-sub">Thank you, {{ order.name }}! for submitting your order with us. We are excited to assist in any way possible.
+      Someone will reach out momentarily to go over the order and payment requirement. <br> <br>
+
+      Thank you for choosing Eden Paradise Design!
+    </p>
+
+    <section class="card pay-box">
+      <p class="ref-label">Order number</p>
+      <p class="ref-badge">{{ order.reference }}</p>
+      <p class="muted">We will contact you at {{ order.email }} to confirm your order. Keep your order number in case you need to reach us.</p>
+    </section>
+
+    <section class="card">
+      {% if has_dates %}<p class="review-dates">{{ date_range }}</p>{% endif %}
+      <div class="review-grid">
+        <div>
+          <h4>Order Start</h4>
+          <p>{{ start_label }}</p>
+        </div>
+        <div>
+          <h4>Order End</h4>
+          <p>{{ end_label }}</p>
+        </div>
+        <div>
+          <h4>{{ method_label }}</h4>
+          {% if needs_address %}<p>{{ order.event_address }}</p>{% endif %}
+        </div>
+      </div>
+
+      <h3>Your order</h3>
+      <div class="cart-wrap">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Item</th><th>Qty</th>{% if show_prices %}<th class="num">Price</th><th class="num">Total</th>{% endif %}</tr>
+          </thead>
+          <tbody>
+            {% for line in order.lines %}
+            <tr><td>{{ line.name }}</td><td>{{ line.qty }}</td>{% if show_prices %}<td class="num">{% if line.unit_price %}${{ line.unit_price }}{% endif %}</td><td class="num">{% if line.line_total %}${{ line.line_total }}{% endif %}</td>{% endif %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if show_prices %}
+      <table class="totals">
+        <tr><td>Items</td><td class="num">${{ order.items_total|floatformat:2 }}</td></tr>
+        <tr><td>Damage waiver ({{ waiver_percent }}%)</td><td class="num">${{ order.damage_waiver|floatformat:2 }}</td></tr>
+        <tr><td>Sales tax ({{ tax_percent }}%)</td><td class="num">${{ order.tax|floatformat:2 }}</td></tr>
+
+        <!-- Changing "Total" to "Subtotal" 
+        <tr class="grand"><td>Total</td><td class="num">${{ order.total|floatformat:2 }}</td></tr>-->
+
+        <tr class="grand"><td>Subtotal</td>
+          <td class="num">${{ order.subtotal|floatformat:2 }}</td>
+        </tr>
+        <tr><td> This fee does not include delivery and tear down labor! </td></tr>
+
+      </table>
+      {% endif %}
+    </section>
+
+    {% include "Edenvent/_hours.html" %}
+
+    <p class="center"><a class="btn btn-ghost" href="{% url 'services' %}">Back to services</a></p>
+  </div>
+</div>
+{% endblock %}
+
+{% comment %} {% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Order {{ order.reference }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container narrow">
+    <h2 class="section-title">Order received</h2>
+    <p class="section-sub">Thank you, {{ order.name }}! for submitting your order with us. We are excited to assist in any way possible.
+    Someone will reach out momentarily to go over the order and payment requirement. <br><br>
+                
+    Thank you for choosing Eden Paradise Design!</p>
+
+    <section class="card pay-box">
+      <p class="ref-label">Order number</p>
+      <p class="ref-badge">{{ order.reference }}</p>
+      <p class="muted">We will contact you at {{ order.email }} to confirm your order. Keep your order number in case you need to reach us.</p>
+    </section>
+
+    <section class="card">
+      {% if has_dates %}<p class="review-dates">{{ date_range }}</p>{% endif %}
+      <div class="review-grid">
+        <div>
+          <h4>Order Start</h4>
+          <p>{{ start_label }}</p>
+        </div>
+        <div>
+          <h4>Order End</h4>
+          <p>{{ end_label }}</p>
+        </div>
+        <div>
+          <h4>{{ method_label }}</h4>
+          {% if needs_address %}<p>{{ order.event_address }}</p>{% endif %}
+        </div>
+      </div>
+
+      <!-- Replace the last Order with a new one 
+      <h3>Your order</h3>
+      <div class="cart-wrap">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Item</th><th>Qty</th></tr>
+          </thead>
+          <tbody>
+            {% for line in order.lines %}
+            <tr><td>{{ line.name }}</td><td>{{ line.qty }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section> -->
+
+      <h3>Your order</h3>
+      <div class="cart-wrap">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Item</th><th>Qty</th>{% if show_prices %}<th class="num">Price</th><th class="num">Total</th>{% endif %}</tr>
+          </thead>
+          <tbody>
+            {% for line in order.lines %}
+            <tr><td>{{ line.name }}</td><td>{{ line.qty }}</td>{% if show_prices %}<td class="num">{% if line.unit_price %}${{ line.unit_price }}{% endif %}</td><td class="num">{% if line.line_total %}${{ line.line_total }}{% endif %}</td>{% endif %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if show_prices %}
+      <table class="totals">
+        <tr><td>Items</td><td class="num">${{ order.items_total|floatformat:2 }}</td></tr>
+        <tr><td>Damage waiver ({{ waiver_percent }}%)</td><td class="num">${{ order.damage_waiver|floatformat:2 }}</td></tr>
+        <tr><td>Sales tax ({{ tax_percent }}%)</td><td class="num">${{ order.tax|floatformat:2 }}</td></tr>
+        <tr class="grand"><td>Total</td><td class="num">${{ order.total|floatformat:2 }}</td></tr>
+      </table>
+      {% endif %}
+    </section>
+
+    {% include "Edenvent/_hours.html" %}
+
+    <p class="center"><a class="btn btn-ghost" href="{% url 'services' %}">Back to services</a></p>
+  </div>
+</div>
+{% endblock %} {% endcomment %}

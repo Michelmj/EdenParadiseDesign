@@ -1,0 +1,48 @@
+# from django.urls import path
+
+# from . import views
+
+# urlpatterns = [
+#     path("", views.home, name="home"),
+#     path("services/", views.services, name="services"),
+#     path("services/category/<slug:slug>/", views.category, name="category"),
+#     path("services/item/<slug:slug>/", views.item_detail, name="item"),
+#     path("cart/", views.cart, name="cart"),
+#     path("checkout/delivery/", views.delivery, name="delivery"),
+#     path("checkout/distance/", views.distance, name="distance"),
+#     path("checkout/", views.checkout, name="checkout"),
+#     path("order/<slug:reference>/", views.order_detail, name="order"),
+#     path("pricing/", views.pricing, name="pricing"),
+#     path("testimonial/", views.testimonial, name="testimonial"),
+#     path("about/", views.about, name="about"),
+#     path("contact/", views.contact, name="contact"),
+#     path("faqs/", views.faqs, name="faqs"),
+#     path("builders/", views.builders, name="builders"),
+# ]
+
+from django.urls import path
+
+from . import views, order_flow
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("services/", views.services, name="services"),
+    
+    # Changing "VIEWS.py" for cat, item_detail, cart, deliverr, checkout, and order_detail to "ORDER_FLOW.py"
+    path("services/category/<slug:slug>/", order_flow.category, name="category"),
+    path("services/item/<slug:slug>/", order_flow.item_detail, name="item"),
+    path("cart/", order_flow.cart, name="cart"),
+    path("checkout/delivery/", order_flow.delivery, name="delivery"),
+    path("checkout/", order_flow.checkout, name="checkout"),
+    path("order/<slug:reference>/", order_flow.order_detail, name="order"),
+    
+    # Leaving the rest as "VIEWS.py"
+    
+    path("pricing/", views.pricing, name="pricing"),
+    path("testimonial/", views.testimonial, name="testimonial"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
+    path("faqs/", views.faqs, name="faqs"),
+    path("builders/", views.builders, name="builders"),
+]
+

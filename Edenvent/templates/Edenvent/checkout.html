@@ -1,0 +1,166 @@
+
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Review &amp; Submit{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+
+    <form method="post" class="order-form checkout-form">
+      {% csrf_token %}
+
+      <div class="order-head">
+        {% include "Edenvent/_steps.html" %}
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </div>
+
+      <p class="review-dates">{{ date_range }}</p>
+
+      <div class="review-grid">
+        <div>
+          <h4>Contact</h4>
+          <p>{{ d.first_name }} {{ d.last_name }}<br>{{ d.email }}<br>{{ d.phone }}</p>
+        </div>
+        <div>
+          <h4>{{ method_label }}</h4>
+          {% if needs_address %}<p>{{ d.event_address }}</p>{% endif %}
+        </div>
+        <div>
+          <h4>Order Start</h4>
+          <p>{{ start_label }}</p>
+        </div>
+        <div>
+          <h4>Order End</h4>
+          <p>{{ end_label }}</p>
+        </div>
+      </div>
+
+      <p class="review-notes">{{ d.notes }}</p>
+
+      <h3>Items</h3>
+      <div class="cart-wrap">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Item</th><th>Qty</th>{% if show_prices %}<th class="num">Price</th><th class="num">Total</th>{% endif %}</tr>
+          </thead>
+          <tbody>
+            {% for line in lines %}
+            <tr>
+              <td><span class="review-item"><img src="{% static 'Edenvent/images/'|add:line.image %}" alt="" loading="lazy">{{ line.name }}</span></td>
+              <td>{{ line.qty }}</td>
+              {% if show_prices %}<td class="num">{% if line.unit_price %}${{ line.unit_price|floatformat:2 }}{% endif %}</td><td class="num">{% if line.line_total %}${{ line.line_total|floatformat:2 }}{% endif %}</td>{% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if show_prices %}
+      <table class="totals">
+        <tr><td>Items</td><td class="num">${{ p.items_total|floatformat:2 }}</td></tr>
+        <tr><td>Damage waiver ({{ waiver_percent }}%)</td><td class="num">${{ p.waiver|floatformat:2 }}</td></tr>
+        <tr><td>Sales tax ({{ tax_percent }}%)</td><td class="num">${{ p.tax|floatformat:2 }}</td></tr>
+
+        <!-- Changing "Total" to "Subtotal" 
+        <tr class="grand"><td>Total</td><td class="num">${{ p.total|floatformat:2 }}</td></tr>-->
+
+        <tr class="grand"><td>Subtotal </td>
+          <td> This fee does not include delivery and tear down labor </td>
+          <td class="num">${{ p.subtotal|floatformat:2 }}</td>
+        </tr>
+
+      </table>
+      {% endif %}
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </div>
+      <p class="muted"><a href="{% url 'delivery' %}">&larr; Back to delivery</a> &nbsp;|&nbsp; <a href="{% url 'cart' %}">Change items or dates</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+
+{% comment %} {% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Review &amp; Submit{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+
+    <form method="post" class="order-form checkout-form">
+      {% csrf_token %}
+
+      <div class="order-head">
+        {% include "Edenvent/_steps.html" %}
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </div>
+
+      <p class="review-dates">{{ date_range }}</p>
+
+      <div class="review-grid">
+        <div>
+          <h4>Contact</h4>
+          <p>{{ d.first_name }} {{ d.last_name }}<br>{{ d.email }}<br>{{ d.phone }}</p>
+        </div>
+        <div>
+          <h4>{{ method_label }}</h4>
+          {% if needs_address %}<p>{{ d.event_address }}</p>{% endif %}
+        </div>
+        <div>
+          <h4>Order Start</h4>
+          <p>{{ start_label }}</p>
+        </div>
+        <div>
+          <h4>Order End</h4>
+          <p>{{ end_label }}</p>
+        </div>
+      </div>
+
+      <p class="review-notes">{{ d.notes }}</p>
+
+      <h3>Items</h3>
+      <div class="cart-wrap">
+        <table class="cart-table">
+          <thead>
+            <!-- Change by making Item longer -->
+            <tr><th>Item</th><th>Qty</th>{% if show_prices %}<th class="num">Price</th><th class="num">Total</th>{% endif %}</tr>
+          </thead>
+          <tbody>
+            {% for line in lines %}
+            <tr>
+              <td><span class="review-item"><img src="{% static 'Edenvent/images/'|add:line.image %}" alt="" loading="lazy">{{ line.name }}</span></td>
+              <td>{{ line.qty }}</td>
+              <!-- Adding one more line of loop -->
+              {% if show_prices %}<td class="num">{% if line.unit_price %}${{ line.unit_price|floatformat:2 }}{% endif %}</td><td class="num">{% if line.line_total %}${{ line.line_total|floatformat:2 }}{% endif %}</td>{% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Adding if/endif price loop -->
+
+      {% if show_prices %}
+      <table class="totals">
+        <tr><td>Items</td><td class="num">${{ p.items_total|floatformat:2 }}</td></tr>
+        <tr><td>Damage waiver ({{ waiver_percent }}%)</td><td class="num">${{ p.waiver|floatformat:2 }}</td></tr>
+        <tr><td>Sales tax ({{ tax_percent }}%)</td><td class="num">${{ p.tax|floatformat:2 }}</td></tr>
+        <tr class="grand"><td>Total</td><td class="num">${{ p.total|floatformat:2 }}</td></tr>
+      </table>
+      {% endif %}
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </div>
+      <p class="muted"><a href="{% url 'delivery' %}">&larr; Back to delivery</a> &nbsp;|&nbsp; <a href="{% url 'cart' %}">Change items or dates</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %} {% endcomment %}
+

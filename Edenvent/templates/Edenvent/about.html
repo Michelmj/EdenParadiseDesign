@@ -1,0 +1,24 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title left">About Eden Paradise Design</h2>
+        <p>We started with one belief: a great event should feel effortless to the host. Over the last 12 years our small team has planned hundreds of weddings, corporate gatherings and celebrations.</p>
+        <p>We work with a trusted network of venues, caterers, florists, photographers and musicians, and we negotiate on your behalf so you get quality at a fair price.</p>
+        <a class="btn btn-primary" href="{% url 'contact' %}">Meet Us</a>
+      </div>
+      <div class="values">
+        <article class="card"><h3>Personal</h3><p>Your event reflects you, never a template.</p></article>
+        <article class="card"><h3>Transparent</h3><p>Clear quotes, written agreements, no surprise fees.</p></article>
+        <article class="card"><h3>Reliable</h3><p>Backup plans for the weather, the vendors and the timeline.</p></article>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

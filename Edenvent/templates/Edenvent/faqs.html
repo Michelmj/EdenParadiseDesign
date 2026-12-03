@@ -1,0 +1,25 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}FAQs{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container narrow">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list" id="faqList">
+      <details><summary>How far ahead should I book?</summary><p>Weddings are best booked 9&ndash;12 months ahead. Smaller events can often be planned in 4&ndash;8 weeks. Contact us anyway and we will see what is possible.</p></details>
+      <details><summary>Do you work with my budget?</summary><p>Yes. We start with your budget and build the plan around it, and we tell you honestly where to spend and where to save.</p></details>
+      <details><summary>How much deposit is required?</summary><p>A deposit (commonly 25&ndash;50%) secures your date. The balance is due before the event, as set out in your written agreement.</p></details>
+      <details><summary>What if I need to cancel or reschedule?</summary><p>Terms are in your contract. Generally, earlier notice means a larger refund, and rescheduling is free once if we have the date available.</p></details>
+      <details><summary>Do you handle permits and insurance?</summary><p>We guide you through required permits and vendor insurance. Use the Legal &amp; Administrative Builders tab for a checklist and a contract template.</p></details>
+      <details><summary>Can you plan destination events?</summary><p>Yes. We coordinate travel, lodging and local vendors for destination events.</p></details>
+    </div>
+  </div>
+  {% include "Edenvent/_hours.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'Edenvent/js/faqs.js' %}"></script>
+{% endblock %}

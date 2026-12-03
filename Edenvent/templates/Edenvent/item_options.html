@@ -1,0 +1,34 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'category' item.category_slug %}">&larr; Back to {{ item.category }}</a></p>
+    <h2 class="section-title">Which {{ item.name }} would you like?</h2>
+    <p class="shop-sub">Choose one to see details and place your order.</p>
+
+    <div class="shop-grid">
+      {% for o in options %}
+      <a class="shop-card card-link" href="{% url 'item' item.slug %}?option={{ o.slug }}">
+        <img src="{% static 'Edenvent/images/'|add:o.image %}" alt="{{ o.name }}" loading="lazy">
+        <div class="shop-body">
+          <h3>{{ o.name }}</h3>
+          <p class="shop-desc">{{ o.desc }}</p>
+          <span class="view-link">Choose this one &rarr;</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="cat-links">
+      <span>Browse other categories:</span>
+      {% for c in other_categories %}
+      <a class="btn btn-ghost small" href="{% url 'category' c.slug %}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

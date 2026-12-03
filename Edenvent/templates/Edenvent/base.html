@@ -1,0 +1,77 @@
+{% load static %}{% load cart_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Home{% endblock %} | Eden Paradise Design</title>
+  <meta name="description" content="Eden Paradise Events plans weddings, corporate events, celebrations and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'Edenvent/css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'Edenvent/css/order.css' %}" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="{% url 'home' %}" class="brand">
+        <span class="brand-mark">&#10048;</span>
+        <span>Eden Paradise <em> Design </em></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main">
+        <div class="tablist">
+          <a class="tab-btn{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'services' %} active{% endif %}" href="{% url 'services' %}">Services</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'pricing' %} active{% endif %}" href="{% url 'pricing' %}">Pricing</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'testimonial' %} active{% endif %}" href="{% url 'testimonial' %}">Testimonial</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'about' %}">About</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'contact' %}">Contact Us</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'faqs' %} active{% endif %}" href="{% url 'faqs' %}">FAQs</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'builders' %} active{% endif %}" href="{% url 'builders' %}">Legal &amp; Administrative Builders</a>
+        </div>
+      </nav>
+
+      <!-- CART ICON: Top right of every page. The number = items in the order -->
+      {% cart_flash as flash %}
+      {% cart_count as cart_n %}
+      <a class = "cart-link{% if cart_n %} has-items{% endif %}{% if flash %} bump{% endif %}" href="{% url 'cart' %}" aria-label= "Your order">
+        <svg viewBox= "0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle>
+          <path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L20.8 7H6.1"></path>
+        </svg>
+        {% if cart_n %}<span class="cart-badge{% if flash %} bump{% endif %}"> {{ cart_n }}</span>{% endif %}
+      </a>
+    </div>
+  </header>
+
+    {% if flash %}
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite">
+    <p>{{ flash }}</p>
+    <a href="{% url 'cart' %}">View order &rarr;</a>
+  </div>
+  <script>
+    setTimeout(function () {
+      var t = document.getElementById("cartToast");
+      if (t) { t.classList.add("hide"); setTimeout(function () { t.remove(); }, 500); }
+    }, 5000);
+  </script>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Eden Paradise Design. All rights reserved.</p>
+  </footer>
+  
+  <script src="{% static 'Edenvent/js/base.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

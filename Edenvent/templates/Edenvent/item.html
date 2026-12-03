@@ -1,0 +1,46 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'category' item.category_slug %}">&larr; Back to {{ item.category }}</a></p>
+
+    <div class="item-detail">
+      <div class="item-photo">
+        <img src="{% static 'Edenvent/images/'|add:product.image %}" alt="{{ product.name }}">
+      </div>
+
+      <form method="post" class="item-order card" novalidate>
+        {% csrf_token %}
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.desc }}</p>
+        {% if option %}
+        <p><a href="{% url 'item' item.slug %}">&larr; Choose a different {{ item.name }}</a></p>
+        {% endif %}
+
+        {% if errors %}
+        <ul class="form-errors" role="alert">
+          {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+
+        <label>Quantity
+          <input type="number" name="qty" min="1" value="{{ values.qty }}" required>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">Add to Order</button>
+      </form>
+    </div>
+
+    <div class="cat-links">
+      <span>Browse other categories:</span>
+      {% for c in other_categories %}
+      <a class="btn btn-ghost small" href="{% url 'category' c.slug %}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

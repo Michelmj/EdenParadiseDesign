@@ -1,0 +1,103 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Legal & Administrative Builders{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container">
+    <h2 class="section-title">Legal &amp; Administrative Builders</h2>
+    <p class="section-sub">Build a contract, track permits and create a quote. Everything runs in your browser.</p>
+    <p class="notice"><strong>Note:</strong> These are general templates, not legal advice. Have a lawyer review contracts before using them.</p>
+
+    <div class="subtabs" role="tablist" aria-label="Builders">
+      <button class="subtab active" role="tab" data-sub="contractB" aria-selected="true">Contract Builder</button>
+      <button class="subtab" role="tab" data-sub="permitB" aria-selected="false">Permit &amp; Admin Checklist</button>
+      <button class="subtab" role="tab" data-sub="quoteB" aria-selected="false">Quote / Invoice Builder</button>
+    </div>
+
+    <!-- Contract -->
+    <div id="contractB" class="subpanel active">
+      <div class="builder-grid">
+        <form class="card form" id="contractForm" onsubmit="return false">
+          <h3>Contract details</h3>
+          <label>Your company name<input type="text" id="cCompany" value="Eden Paradise Events" /></label>
+          <label>Client name<input type="text" id="cClient" placeholder="Client full name" /></label>
+          <div class="two">
+            <label>Event type<input type="text" id="cType" placeholder="Wedding" /></label>
+            <label>Event date<input type="date" id="cDate" /></label>
+          </div>
+          <label>Venue / location<input type="text" id="cVenue" placeholder="Venue name and address" /></label>
+          <div class="two">
+            <label>Guests<input type="number" id="cGuests" min="1" placeholder="100" /></label>
+            <label>Total fee ($)<input type="number" id="cFee" min="0" step="0.01" placeholder="5000" /></label>
+          </div>
+          <div class="two">
+            <label>Deposit (%)<input type="number" id="cDeposit" min="0" max="100" value="30" /></label>
+            <label>Full refund if cancelled (days before)<input type="number" id="cCancel" min="0" value="60" /></label>
+          </div>
+          <label>Governing state / region<input type="text" id="cState" placeholder="e.g. Illinois" /></label>
+        </form>
+
+        <div>
+          <div class="doc" id="contractOut"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="cCopy">Copy</button>
+            <button class="btn btn-ghost" id="cDownload">Download .txt</button>
+            <button class="btn btn-ghost" id="cPrint">Print / Save PDF</button>
+          </div>
+          <p class="success" id="cMsg" role="status" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Permit checklist -->
+    <div id="permitB" class="subpanel">
+      <div class="card narrow-card">
+        <h3>Permit &amp; admin checklist</h3>
+        <p class="fine">Requirements vary by city and venue. Confirm each item with your local authorities. Your progress is saved in this browser.</p>
+        <div class="progress" aria-hidden="true"><div id="permitBar"></div></div>
+        <p id="permitText" class="progress-text"></p>
+        <ul id="permitList" class="checklist"></ul>
+        <div class="add-row">
+          <input type="text" id="permitNew" placeholder="Add your own item..." />
+          <button class="btn btn-ghost" id="permitAdd">Add</button>
+        </div>
+        <button class="btn btn-ghost small" id="permitReset">Reset checklist</button>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div id="quoteB" class="subpanel">
+      <div class="builder-grid wide">
+        <div class="card form">
+          <h3>Quote details</h3>
+          <div class="two">
+            <label>Client name<input type="text" id="qClient" placeholder="Client name" /></label>
+            <label>Quote #<input type="text" id="qNum" value="Q-001" /></label>
+          </div>
+          <div class="items-head"><span>Description</span><span>Qty</span><span>Price ($)</span><span></span></div>
+          <div id="qItems"></div>
+          <button class="btn btn-ghost small" id="qAddItem">+ Add line</button>
+          <div class="two">
+            <label>Tax (%)<input type="number" id="qTax" min="0" step="0.01" value="0" /></label>
+            <label>Deposit (%)<input type="number" id="qDep" min="0" max="100" value="30" /></label>
+          </div>
+        </div>
+
+        <div>
+          <div class="doc" id="quoteOut"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="qPrint">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'Edenvent/js/builders.js' %}"></script>
+{% endblock %}

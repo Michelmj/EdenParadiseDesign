@@ -1,0 +1,45 @@
+{# Office hours box. Add it to a page with the include tag. Change data-tz below if you are not on Central time. #}
+<section class="hours card" data-tz="America/Chicago">
+  <h3>Office hours <span class="hours-badge"></span></h3>
+  <table class="hours-table">
+    <tr data-day="0" data-open="9" data-close="17"><td>Sunday</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+    <tr data-day="1" data-open="9" data-close="17"><td>Monday</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+    <tr data-day="2" data-open="9" data-close="17"><td>Tuesday</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+    <tr data-day="3" data-open="9" data-close="17"><td>Wednesday</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+    <tr data-day="4" data-open="9" data-close="17"><td>Thursday</td><td>9:00 AM &ndash; 5:00 PM</td></tr>
+    <tr data-day="5" data-open="9" data-close="14"><td>Friday</td><td>9:00 AM &ndash; 2:00 PM</td></tr>
+    <tr data-day="6"><td>Saturday (Sabbath)</td><td>Closed</td></tr>
+  </table>
+</section>
+<script>
+(function () {
+  var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var boxes = document.querySelectorAll(".hours");
+  for (var b = 0; b < boxes.length; b++) {
+    var box = boxes[b], today = null, hour = 0;
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: box.getAttribute("data-tz"), weekday: "short",
+        hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var h = 0, m = 0;
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === "weekday") today = days[parts[i].value];
+        if (parts[i].type === "hour") h = parseInt(parts[i].value, 10);
+        if (parts[i].type === "minute") m = parseInt(parts[i].value, 10);
+      }
+      hour = h + m / 60;
+    } catch (e) { continue; }
+    var open = false, rows = box.querySelectorAll("tr");
+    for (var r = 0; r < rows.length; r++) {
+      if (parseInt(rows[r].getAttribute("data-day"), 10) !== today) continue;
+      rows[r].className = "today";
+      var o = rows[r].getAttribute("data-open"), c = rows[r].getAttribute("data-close");
+      open = o !== null && hour >= parseFloat(o) && hour < parseFloat(c);
+    }
+    var badge = box.querySelector(".hours-badge");
+    badge.textContent = open ? "Open now" : "Closed now";
+    badge.className = "hours-badge " + (open ? "is-open" : "is-closed");
+  }
+})();
+</script>

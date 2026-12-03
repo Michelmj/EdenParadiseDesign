@@ -1,0 +1,36 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Testimonials{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container narrow">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="slider" id="slider">
+      <figure class="slide active">
+        <blockquote>&ldquo;Our wedding was everything we dreamed of. I never once worried about a detail on the day.&rdquo;</blockquote>
+        <figcaption><strong>Maria &amp; James</strong> &middot; Wedding, 140 guests</figcaption>
+      </figure>
+      <figure class="slide">
+        <blockquote>&ldquo;They ran our company retreat flawlessly. On budget, on time, and the team loved it.&rdquo;</blockquote>
+        <figcaption><strong>Daniel R.</strong> &middot; Corporate retreat</figcaption>
+      </figure>
+      <figure class="slide">
+        <blockquote>&ldquo;The decor at my mother&rsquo;s 70th birthday made everyone cry happy tears. Thank you!&rdquo;</blockquote>
+        <figcaption><strong>Aisha K.</strong> &middot; Milestone birthday</figcaption>
+      </figure>
+      <div class="slider-controls">
+        <button class="icon-btn" id="prevSlide" aria-label="Previous testimonial">&#8592;</button>
+        <div class="dots" id="dots"></div>
+        <button class="icon-btn" id="nextSlide" aria-label="Next testimonial">&#8594;</button>
+      </div>
+    </div>
+    <p class="fine center">Sample testimonials. Replace with your real client reviews.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'Edenvent/js/testimonial.js' %}"></script>
+{% endblock %}

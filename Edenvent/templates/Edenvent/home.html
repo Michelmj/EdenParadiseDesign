@@ -1,0 +1,49 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Weddings &middot; Corporate &middot; Celebrations</p>
+      <h1>Events that feel like <span> Paradise</span>.</h1>
+      <p class="lead">From the first idea to the last dance, we handle the planning, vendors and details so you can enjoy your own event.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{% url 'contact' %}">Plan My Event</a>
+        <a class="btn btn-ghost" href="{% url 'pricing' %}">See Pricing</a>
+      </div>
+    </div>
+  </div>
+{% comment %} 
+  <div class="container">
+    <div class="stats">
+      <!--<div><span> More than </span><strong data-count="40">0</strong><span>Events planned</span></div>-->
+      <div><span> Almost </span><strong data-count="10">0</strong><span>Years of experience</span></div>
+      <div><strong data-count="100">0</strong><span>% happy clients</span></div>
+      <!--<div><strong data-count="60">0</strong><span>Trusted vendors</span></div>-->
+    </div> {% endcomment %}
+
+    <div class="cta-band">
+      <h2>Ready to start planning?</h2>
+      <p>Tell us about your event and we will reply within one business day.</p>
+      {% include "Edenvent/ask_button.html" %}
+    </div>
+
+    <h2 class="section-title">How it works</h2>
+    <div class="grid grid-4">
+      <article class="card step"><span class="step-num">1</span><h3>Consult</h3><p>We learn your vision, guest count and budget in a free call.</p></article>
+      <article class="card step"><span class="step-num">2</span><h3>Design</h3><p>You get a concept, timeline and vendor shortlist to approve.</p></article>
+      <article class="card step"><span class="step-num">3</span><h3>Coordinate</h3><p>We book, manage and confirm every vendor and detail.</p></article>
+      <article class="card step"><span class="step-num">4</span><h3>Celebrate</h3><p>On the day, our team runs everything so you can relax.</p></article>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% include "Edenvent/_hours.html" %}
+
+{% block scripts %}
+<script src="{% static 'Edenvent/js/home.js' %}"></script>
+{% endblock %}
