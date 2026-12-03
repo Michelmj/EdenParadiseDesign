@@ -156,17 +156,11 @@ if os.environ.get("EMAIL_HOST_USER"):
     EMAIL_HOST = "smtp.gmail.com"        # Gmail. For another provider, use its SMTP address
     EMAIL_PORT = 587
     EMAIL_USE_TLS = True
-    EMAIL_HOST_USER = os.environ.get["edenparadisedesign@gmail.com"]          # the address emails are sent FROM
-    EMAIL_HOST_PASSWORD = os.environ.get["hjro yzoc krep kfww"]  # its app password (see below)    
-    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+    EMAIL_HOST_USER = os.environ["EMAIL_HOST_USER"]          # the address emails are sent FROM
+    EMAIL_HOST_PASSWORD = os.environ["EMAIL_HOST_PASSWORD"]  # its app password (see below)    
+    DEFAULT_FROM_EMAIL = f"Eden Paradise Events <{EMAIL_HOST_USER}>"
     
-# else:
-#     # TESTING: no real email is sent; the email is printed in the Terminal where runserver is running
-# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-# DEFAULT_FROM_EMAIL = "Eden Paradise Events <edenparadisedesign@gmail.com>"
-# DEFAULT_FROM_EMAIL = f"Eden Paradise Events <edenparadisedesign@gmail.com>"
-
-#  f"""Thank you {}for submitting your order with us. We are excited to assist in any way possible. 
-#                 Someone will reach out momentarily to go over the order and payment requirement. 
-                
-#                 Thank you for choosing Eden Paradise Design!"""
+else:
+    # TESTING: no real email is sent; the email is printed in the Terminal where runserver is running
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    DEFAULT_FROM_EMAIL = "Eden Paradise Events <edenparadisedesign@gmail.com>"
