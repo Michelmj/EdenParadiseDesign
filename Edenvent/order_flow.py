@@ -12,7 +12,8 @@ import logging, json, os
 import secrets, urllib.request
 from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
-
+from django.core import signing
+from django.urls import reverse
 from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
 from django.core.validators import validate_email
@@ -428,6 +429,7 @@ def checkout(request):
 
     return render(request, "Edenvent/checkout.html", {
         "step": 3, "lines": lines, "d": d,
+        "share_urls": _share_url(request),
         "show_prices": SHOW_PRICES_TO_CUSTOMERS, "p": prices,
         "waiver_percent": format((DAMAGE_WAIVER_RATE * 100).normalize(), "f"),
         "tax_percent": format((TAX_RATE * 100).normalize(), "f"),
@@ -452,3 +454,50 @@ def order_detail(request, reference):
         "start_label": _label(f"{order.start_date} {order.start_time:%H:%M}") if has_dates else "",
         "end_label": _label(f"{order.end_date} {order.end_time:%H:%M}") if has_dates else "",
     })
+
+# =============================================================================
+# Share your cart: a link that loads the same items into another person's cart
+# =============================================================================
+
+SHARE_MAX_AGE = 60 * 60 * 24 * 30          # links work for 30 days
+
+
+def _share_url(request):
+    token = signing.dumps(request.session.get("cart", []), salt="cart-share", compress=True)
+    return request.build_absolute_uri(reverse("shared_cart", args=[token]))
+
+
+def shared_cart(request, token):
+    try:
+        data = signing.loads(token, salt="cart-share", max_age=SHARE_MAX_AGE)
+    except signing.BadSignature:
+        request.session["cart_flash"] = "Sorry, that shared cart link is not valid or has expired."
+        return redirect("services")
+
+    cart_items = request.session.get("cart", [])
+    added = 0
+    for entry in data if isinstance(data, list) else []:
+        try:
+            item = _find_item(entry["slug"])
+            option = _style_of(item, entry.get("option", ""))
+            qty = int(entry["qty"])
+        except (Http404, KeyError, TypeError, ValueError):
+            continue
+        if not 1 <= qty <= 1000:
+            continue
+        option_slug = option["slug"] if option else ""
+        for existing in cart_items:
+            if existing["slug"] == item["slug"] and existing.get("option", "") == option_slug:
+                existing["qty"] = qty
+                break
+        else:
+            cart_items.append({"slug": item["slug"], "option": option_slug, "qty": qty})
+        added += 1
+
+    if not added:
+        request.session["cart_flash"] = "That shared cart was empty."
+        return redirect("services")
+    request.session["cart"] = cart_items
+    request.session["cart_flash"] = f"Loaded {added} item(s) from a shared cart."
+    return redirect("cart")
+

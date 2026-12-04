@@ -180,3 +180,6 @@
 
 .order-items-details { flex: 1; }
 .order-items-prices p { margin: .15rem 0 0; font-size: .88rem; color: #5d6a63;}
+
+/*----------------------- SHARE YOUR CART ------------------------*/
+.share-box {display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }

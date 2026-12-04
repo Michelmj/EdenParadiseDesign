@@ -31,6 +31,7 @@ urlpatterns = [
     # Changing "VIEWS.py" for cat, item_detail, cart, deliverr, checkout, and order_detail to "ORDER_FLOW.py"
     path("services/category/<slug:slug>/", order_flow.category, name="category"),
     path("services/item/<slug:slug>/", order_flow.item_detail, name="item"),
+    path("cart/share/<str:token>/", order_flow.cart, name="shared_cart"),
     path("cart/", order_flow.cart, name="cart"),
     path("checkout/delivery/", order_flow.delivery, name="delivery"),
     path("checkout/", order_flow.checkout, name="checkout"),

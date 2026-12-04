@@ -74,15 +74,41 @@
       </table>
       {% endif %}
 
+      <div class="share-box">
+        <button class="btn btn-ghost" type="button" id="shareCart" data-url="{{ share_url }}">Share your Cart</button>
+        <span class="muted" id="shareMsg" role="status"></span>
+      </div>
+
       <div class="btn-row">
         <button class="btn btn-primary" type="submit">Submit</button>
       </div>
+
       <p class="muted"><a href="{% url 'delivery' %}">&larr; Back to delivery</a> &nbsp;|&nbsp; <a href="{% url 'cart' %}">Change items or dates</a></p>
     </form>
   </div>
 </div>
 {% endblock %}
 
+{% block scripts %}
+<script>
+(function () {
+  var btn = document.getElementById("shareCart"), msg = document.getElementById("shareMsg");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var url = btn.getAttribute("data-url");
+    function done(t) { msg.textContent = t; setTimeout(function () { msg.textContent = ""; }, 4000); }
+    if (navigator.share) {
+      navigator.share({ title: "My Eden Paradise order", text: "Here is my cart from Eden Paradise Design:", url: url }).catch(function () {});
+    } else if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { done("Link copied! Paste it in a message or email."); },
+                                              function () { window.prompt("Copy this link:", url); });
+    } else {
+      window.prompt("Copy this link:", url);
+    }
+  });
+})();
+</script>
+{% endblock %}
 
 {% comment %} {% extends "Edenvent/base.html" %}
 {% load static %}
