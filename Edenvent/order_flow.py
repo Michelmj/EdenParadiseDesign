@@ -34,6 +34,7 @@ TAX_RATE = Decimal("0.0825")           # 8.25 %  <-- CHANGE to the sales tax rat
 AFTER_ADD_GO_TO_CART = False           # False = after "Add to Order" stay on the category page
                                        #         (the cart icon shows the item was added)
                                        # True  = jump straight to the order page
+OWNER_EMAIL = "edenparadisedesign@gmail.com"                                       
 
 # =============================================================================
 # Your price list, read from views.py
