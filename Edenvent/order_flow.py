@@ -8,8 +8,8 @@ Put this file next to views.py (Edenvent/order_flow.py).  It reads your price li
 views.py, so you do NOT need any of the old cart / delivery / checkout / order functions in views.py
 any more. They are simply ignored (urls.py no longer points at them), so nothing needs deleting.
 """
-import logging
-import secrets
+import logging, json, os
+import secrets, urllib.request
 from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -179,20 +179,80 @@ def _step1_errors(d):
         errors.append("Please enter a valid email address.")
     return errors
 
+# ----------------------- CHANGING _EMAIL_CUSTOMER TO THE BELOW CODE ----------------------------#
+
+# def _email_customer(order):
+#     """The thank-you email. If it can't be sent the order is still saved (the problem is logged)."""
+#     owner = os.environ.get("OWNER_EMAIL", OWNEER_EMAIL)
+#     try:
+#         send_mail(
+#             subject=f"Your order with Eden Paradise Events ({order.reference})",
+#             message="Thank you for submitting your order with us.",
+#             from_email=None,
+#             recipient_list=[order.email],
+#             fail_silently=False,
+#         )
+#     except Exception:
+#         logger.exception("Could not send the order email for %s", order.reference)
+
+def _order_text(order, with_prices):
+    method = METHODS.get(order.delivery_method, order.delivery_method)
+    out = [f"Order number: {order.reference}", "",
+           f"Name: {order.name}", f"Email: {order.email}", f"Phone: {order.phone or '-'}", ""]
+    if order.start_date and order.end_date and order.start_time and order.end_time:
+        out.append("Order start: " + _label(f"{order.start_date} {order.start_time:%H:%M}"))
+        out.append("Order end: " + _label(f"{order.end_date} {order.end_time:%H:%M}"))
+    out.append("Method: " + method)
+    if order.event_address:
+        out.append("Address: " + order.event_address)
+    if order.delivery_notes:
+        out.append("Delivery notes: " + order.delivery_notes)
+    if order.notes:
+        out.append("Order notes: " + order.notes)
+    out += ["", "Items:"]
+    for l in order.lines:
+        row = f"  {l['qty']} x {l['name']}"
+        if with_prices and l.get("unit_price"):
+            row += f"   (${l['unit_price']} each = ${l['line_total']})"
+        out.append(row)
+    if with_prices:
+        out += ["", f"Items: ${order.items_total}", f"Damage waiver: ${order.damage_waiver}",
+                f"Sales tax: ${order.tax}", f"Subtotal: ${order.subtotal}"]
+    return "\n".join(out)
+
+def _send_email(to, subject, text, reply_to=None):
+    key = os.environ.get("RESEND_API_KEY")
+    if key:                                         # live site: Resend (works on any Railway plan)
+        payload = {"from": os.environ.get("EMAIL_FROM", "Eden Paradise Design <onboarding@resend.dev>"),
+                   "to": [to], "subject": subject, "text": text}
+        if reply_to:
+            payload["reply_to"] = reply_to
+        request = urllib.request.Request(
+            "https://api.resend.com/emails", data=json.dumps(payload).encode("utf-8"), method="POST",
+            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                     "User-Agent": "eden-paradise/1.0"})
+        urllib.request.urlopen(request, timeout=10).read()
+    else:                                           # on your Mac: prints in the Terminal
+        send_mail(subject=subject, message=text, from_email=None, recipient_list=[to], fail_silently=False)
 
 def _email_customer(order):
-    """The thank-you email. If it can't be sent the order is still saved (the problem is logged)."""
+    """Emails the customer (thank-you + order details) and you (order details with prices).
+    If an email fails, the order is still saved and the problem is written to the log."""
+    owner = os.environ.get("OWNER_EMAIL", OWNER_EMAIL)
     try:
-        send_mail(
-            subject=f"Your order with Eden Paradise Events ({order.reference})",
-            message="Thank you for submitting your order with us.",
-            from_email=None,
-            recipient_list=[order.email],
-            fail_silently=False,
-        )
+        _send_email(
+            order.email, f"Your order with Eden Paradise Events ({order.reference})",
+            "Thank you for submitting your order with us.\n\nHere are your order details:\n\n"
+            + _order_text(order, SHOW_PRICES_TO_CUSTOMERS)
+            + "\n\nWe will contact you shortly to confirm your order.\n\nEden Paradise Design",
+            reply_to=owner)
     except Exception:
-        logger.exception("Could not send the order email for %s", order.reference)
-
+        logger.exception("Could not email the customer for %s", order.reference)
+    try:
+        _send_email(owner, f"New order {order.reference} from {order.name}",
+                    "A new order was submitted.\n\n" + _order_text(order, True), reply_to=order.email)
+    except Exception:
+        logger.exception("Could not email the owner for %s", order.reference)
 
 # =============================================================================
 # Browsing: category page and item page
