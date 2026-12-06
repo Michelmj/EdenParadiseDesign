@@ -29,7 +29,11 @@ SECRET_KEY = os.environ.get('SECRET_KEY', "django-insecure-lw$fynehar%gp4r8%e78&
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = ["https://web-production-bfab358e.up.railway.app",]
+CSRF_TRUSTED_ORIGINS = ["https://web-production-bfab358e.up.railway.app",
+                        "https://www.edenparadisedesign.com",
+                        "https://edenparadisedesign.com",
+                        ]
+
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
