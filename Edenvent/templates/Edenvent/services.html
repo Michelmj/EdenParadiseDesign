@@ -1,39 +1,113 @@
 {% extends "Edenvent/base.html" %}
 {% load static %}
 
-{% block title %}Services{% endblock %}
+{% block title %}Pricing{% endblock %}
 
 {% block content %}
 <div class="panel">
   <div class="container">
-    <h2 class="section-title">Our Services</h2>
-    <p class="section-sub">Full planning or just the pieces you need.</p>
+    <h2 class="section-title">Pricing</h2>
+    <p class="section-sub">Starting prices. Every event is quoted to fit your needs.</p>
     <div class="grid grid-3">
-      <article class="card service"><span class="icon">&#128141;</span><h3>Weddings</h3><p>Full-service planning, day-of coordination, ceremony and reception design.</p></article>
-      <article class="card service"><span class="icon">&#127970;</span><h3>Corporate Events</h3><p>Conferences, launches, retreats, team-building and holiday parties.</p></article>
-      <article class="card service"><span class="icon">&#127874;</span><h3>Birthdays &amp; Milestones</h3><p>Sweet sixteens, anniversaries, retirements and graduations.</p></article>
-      <article class="card service"><span class="icon">&#128118;</span><h3>Baby &amp; Bridal Showers</h3><p>Themed gatherings with decor, catering and games taken care of.</p></article>
-      <article class="card service"><span class="icon">&#127775;</span><h3>Galas &amp; Fundraisers</h3><p>Elegant evenings that look great and raise more.</p></article>
-      <article class="card service"><span class="icon">&#127807;</span><h3>Decor &amp; Rentals</h3><p>Florals, lighting, tables, linens and custom installations.</p></article>
+      <article class="card price">
+        <h3>Essentials</h3>
+        <p class="amount"><small></small></p>
+        <ul>
+          <li>Planning consultation</li>
+          <li>Vendor recommendations</li>
+          <li>Timeline &amp; checklist</li>
+          <li>Up to 50 guests</li>
+        </ul>
+        <a class="btn btn-ghost" href="{% url 'contact' %}">Choose Essentials</a>
+      </article>
+      <article class="card price featured">
+        <span class="badge">Most popular</span>
+        <h3>Signature</h3>
+        <p class="amount"><small></small></p>
+        <ul>
+          <li>Everything in Essentials</li>
+          <li>Vendor booking &amp; management</li>
+          <li>Design concept &amp; decor styling</li>
+          <li>Day-of coordination team</li>
+          <li>Up to 150 guests</li>
+        </ul>
+        <a class="btn btn-primary" href="{% url 'contact' %}">Choose Signature</a>
+      </article>
+      <article class="card price">
+        <h3>Luxury</h3>
+        <p class="amount"><small></small></p>
+        <ul>
+          <li>Everything in Signature</li>
+          <li>Dedicated lead planner</li>
+          <li>Custom installations</li>
+          <li>Guest travel &amp; lodging help</li>
+          <li>150+ guests</li>
+        </ul>
+        <a class="btn btn-ghost" href="{% url 'contact' %}">Choose Luxury</a>
+      </article>
     </div>
-    <div class="center ask-service"><a class="btn btn-primary" href="{% url 'contact' %}">Ask About a Service or Free Consultation</a></div>
+
+    {% include "Edenvent/ask_button.html" %}
+
+    <div class="card estimator">
+      <h3>Quick estimate</h3>
+      <div class="est-grid">
+        <label>Event type
+          <select id="estType">
+            <option value="1">Birthday / Shower</option>
+            <option value="1.3" selected>Wedding</option>
+            <option value="1.15">Corporate</option>
+            <option value="1.4">Gala / Fundraiser</option>
+          </select>
+        </label>
+        <label>Guests: <strong id="estGuestsLabel">100</strong>
+          <input type="range" id="estGuests" min="10" max="500" step="5" value="100" />
+        </label>
+        <label>Planning level
+          <select id="estLevel">
+            <option value="0.6">Day-of coordination</option>
+            <option value="1" selected>Partial planning</option>
+            <option value="1.6">Full planning</option>
+          </select>
+        </label>
+      </div>
+      <p class="est-result">Estimated planning fee: <strong id="estResult">$0</strong></p>
+      <p class="fine">Planning fee only. Venue, catering and rentals are billed separately. This is a rough guide, not a quote.</p>
+    </div>
   </div>
 
-<section class="shop" id="items">
-  <h2 class="shop-title">Our Items</h2>
-  <p class="shop-sub">Choose a category to see what is available.</p>
+<section class="pay" id="how-to-pay">
+  <h2 class="shop-title">How to Reserve</h2>
+  <p class="shop-sub">Simple and secure. A deposit holds your date.</p>
 
-  <div class="cat-grid">
-    {% for cat in categories %}
-    <a class="cat-card" href="{% url 'category' cat.slug %}">
-      <img src="{% static 'Edenvent/images/'|add:cat.image %}" alt="">
-      <span class="cat-label">
-        <strong>{{ cat.name }}</strong>
-        <small>{{ cat.count }} item{{ cat.count|pluralize }} &rarr;</small>
-      </span>
-    </a>
-    {% endfor %}
-  </div>
+  <ol class="pay-steps">
+    <li><strong>Choose your items</strong> and send us your event date and guest count.</li>
+    <li><strong>Receive your quote</strong> with the full total by email after a phone call consultation.</li>
+    <li><strong>Pay the deposit</strong> (30% of the total) to reserve your date.</li>
+    <li><strong>Pay the balance</strong> according to your quote due date.</li>
+
+    <aside class="card contact-info">
+      <h3>If you have any question</h3>
+      <p>&#128222; (561) 933-7225</p>
+      <p>&#9993; edenparadisedesign@gmail.com</p>
+    </aside>
+  </ol>
+
+  <!--<div class="pay-methods">
+    <div class="pay-card"><h3>Zelle</h3><p>Send to <strong>edenparadisedesign@gmail.com</strong></p></div>
+    <div class="pay-card"><h3>Cash App</h3><p><strong>$YourCashTag</strong></p></div>
+    <div class="pay-card"><h3>Cash</h3><p>Accepted at pickup or on the event day.</p></div>
+  </div>-->
+
+  <p class="pay-note">
+    Include your name and event date in the payment note. We email a receipt once payment is received.
+    Deposits are non-refundable within 60 days of the event.
+  </p>
+
 </section>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'Edenvent/js/pricing.js' %}"></script>
 {% endblock %}
