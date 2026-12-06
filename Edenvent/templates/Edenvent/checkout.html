@@ -98,7 +98,7 @@
     var url = btn.getAttribute("data-url");
     function done(t) { msg.textContent = t; setTimeout(function () { msg.textContent = ""; }, 4000); }
     if (navigator.share) {
-      navigator.share({ title: "My Eden Paradise order", text: "Here is my cart from Eden Paradise Design:", url: url }).catch(function () {});
+      navigator.share({ title: "My Eden Paradise order", url: url }).catch(function () {});
     } else if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(url).then(function () { done("Link copied! Paste it in a message or email."); },
                                               function () { window.prompt("Copy this link:", url); });
