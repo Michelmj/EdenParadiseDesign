@@ -244,7 +244,9 @@ def _email_customer(order):
     try:
         _send_email(
             order.email, f"Your order with Eden Paradise Events ({order.reference})",
-            "Thank you for submitting your order with us.\n\nHere are your order details:\n\n"
+            "Thank you, {{ order.name }}! for submitting your order with us. We are excited to assist in any way possible." 
+                "Someone will reach out momentarily to go over the order and payment requirement."
+                "Thank you for choosing Eden Paradise Design!.\n\nHere are your order details:\n\n"
             + _order_text(order, SHOW_PRICES_TO_CUSTOMERS)
             + "\n\nWe will contact you shortly to confirm your order.\n\nEden Paradise Design",
             reply_to=owner)
