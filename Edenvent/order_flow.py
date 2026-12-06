@@ -429,7 +429,7 @@ def checkout(request):
 
     return render(request, "Edenvent/checkout.html", {
         "step": 3, "lines": lines, "d": d,
-        "share_urls": _share_url(request),
+        "share_url": _share_url(request),
         "show_prices": SHOW_PRICES_TO_CUSTOMERS, "p": prices,
         "waiver_percent": format((DAMAGE_WAIVER_RATE * 100).normalize(), "f"),
         "tax_percent": format((TAX_RATE * 100).normalize(), "f"),
