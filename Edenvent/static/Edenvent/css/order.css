@@ -199,6 +199,11 @@
 .ask-service { margin-top: 2rem;}
 
 
-/* Adding Socia Media Link */
+/* Adding Socia Media Link 
 .footer-social { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .6rem; }
-.footer-social a { color: var(--white); font-weight: 600; text-decoration: underline; }
+.footer-social a { color: var(--white); font-weight: 600; text-decoration: underline; } */
+
+.site-footer .footer-social { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .6rem 0 0; }
+.site-footer .footer-social a,
+.site-footer .footer-social a:visited,
+.site-footer .footer-social a:hover { color: #fff !important; font-weight: 600; text-decoration: underline; }
