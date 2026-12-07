@@ -197,3 +197,8 @@
 /* Adding Spacing */
 
 .ask-service { margin-top: 2rem;}
+
+
+/* Adding Socia Media Link */
+.footer-social { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .6rem; }
+.footer-social a { color: inherit; font-weight: 600; text-decoration: underline; }
