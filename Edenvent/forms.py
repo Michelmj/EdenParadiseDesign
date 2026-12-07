@@ -22,7 +22,7 @@ class ContactForm(forms.Form):
         error_messages={"required": "Please enter your email.", "invalid": "Please enter a valid email."},
     )
     phone = forms.CharField(
-        required=False, max_length=30,
+        required=True, max_length=30,
         widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
     )
     event_type = forms.ChoiceField(

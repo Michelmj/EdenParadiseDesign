@@ -179,6 +179,8 @@ def _step1_errors(d):
         validate_email(d["email"])
     except ValidationError:
         errors.append("Please enter a valid email address.")
+    if len([ch for ch in d["phone"] if ch.isdigit()]) <10:
+        errors.append("Please enter a valid phone number (at leas 10 digits).")
     return errors
 
 # ----------------------- CHANGING _EMAIL_CUSTOMER TO THE BELOW CODE ----------------------------#
