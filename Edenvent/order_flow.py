@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 # =============================================================================
 SHOW_PRICES_TO_CUSTOMERS = True     # True = customers see prices, the waiver, tax and subtotal
 DAMAGE_WAIVER_RATE = Decimal("0.15")   # 15 % of the items total
-TAX_RATE = Decimal("0.0825")           # 8.25 %  <-- CHANGE to the sales tax rate that applies to you
+TAX_RATE = Decimal("0.07")           # 8.25 %  <-- CHANGE to the sales tax rate that applies to you
 AFTER_ADD_GO_TO_CART = False           # False = after "Add to Order" stay on the category page
                                        #         (the cart icon shows the item was added)
                                        # True  = jump straight to the order page
