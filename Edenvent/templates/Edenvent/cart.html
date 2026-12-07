@@ -57,18 +57,18 @@
       </div>
 
       <div class="row-2">
-        <label>First name
+        <label>First name*
           <input type="text" name="first_name" value="{{ d.first_name }}" autocomplete="given-name">
         </label>
-        <label>Last name
+        <label>Last name*
           <input type="text" name="last_name" value="{{ d.last_name }}" autocomplete="family-name">
         </label>
       </div>
-      <label>Email
+      <label>Email*
         <input type="email" name="email" value="{{ d.email }}" autocomplete="email">
       </label>
-      <label>Phone* 
-        <input type="tel" name="phone" value="{{ d.phone }}" autocomplete="tel">
+      <label>Phone*
+        <input type="tel" name="phone" value="{{ d.phone }}" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555">
       </label>
       <label>Additional Order Info/Notes
         <textarea name="notes" rows="3">{{ d.notes }}</textarea>
