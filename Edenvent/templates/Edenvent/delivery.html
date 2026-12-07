@@ -49,6 +49,11 @@
         <textarea name="delivery_notes" rows="3">{{ d.delivery_notes }}</textarea>
       </label>
 
+      <div class="order-head">
+        {% include "Edenvent/_steps.html" %}
+        <button class="btn btn-primary" type="submit">Continue to Review</button>
+      </div>
+
       <p class="muted"><a href="{% url 'cart' %}">&larr; Back to order</a></p>
     </form>
 
