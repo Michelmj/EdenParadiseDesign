@@ -193,3 +193,7 @@
 .field-error, .form-error { color: #b3261e; font-size: .9rem; }
 .notice-ok { background: #e7f0e4; border: 1px solid #b9d3b2; padding: .8rem 1rem; border-radius: 10px; }
 .vendor-trap { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+/* Adding Spacing */
+
+.ask-service { margin-top: 2rem;}
