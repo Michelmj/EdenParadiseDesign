@@ -155,6 +155,16 @@ class OrderAdmin(admin.ModelAdmin):
             SHEET_CSS, body, _money(items_total), _pct(w_rate), _money(waiver),
             _pct(t_rate), _money(tax), _money(total), notes_html,
         )
+        
+        
+from .models import VendorRequest
+
+@admin.register(VendorRequest)
+class VendorRequestAdmin(admin.ModelAdmin):
+    list_display = ("created", "name", "vendor_needed", "event_date", "email")
+    search_fields = ("name", "email", "description")
+    
+    
 
 ##################### LAST ADMIN PAGE #######################
 

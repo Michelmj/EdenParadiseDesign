@@ -1,12 +1,13 @@
 {% extends "Edenvent/base.html" %}
 {% load static %}
 
-{% block title %}Pricing{% endblock %}
+{% block title %}Event Plannning &amp; Coordination{% endblock %}
 
 {% block content %}
 <div class="panel">
   <div class="container">
-    <h2 class="section-title">Pricing</h2>
+    <h2 class="section-title">Event Plannning &amp; Coordination</h2>
+    <p class="muted"><a href="{% url 'pricing' %}">&larr; Back t0 Services &amp; Packages</a></p>
     <p class="section-sub">Starting prices. Every event is quoted to fit your needs.</p>
     <div class="grid grid-3">
       <article class="card price">
@@ -109,5 +110,32 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'Edenvent/js/pricing.js' %}"></script>
+
+<script>
+(function () {
+  var slider = document.getElementById("estGuests");
+  if (!slider) return;
+  var origMin = Number(slider.min) || 10, origMax = Number(slider.max) || 500;
+  var box = document.createElement("input");
+  box.type = "number"; box.id = "estGuestsBox"; box.className = "guest-box";
+  box.min = "1"; box.max = "5000"; box.step = "1"; box.value = slider.value;
+  box.setAttribute("aria-label", "Number of guests");
+  slider.insertAdjacentElement("afterend", box);
+
+  function fire() { slider.dispatchEvent(new Event("input", { bubbles: true })); }
+  box.addEventListener("input", function () {
+    var v = parseInt(box.value, 10);
+    if (!v || v < 1) return;
+    v = Math.min(v, 5000);
+    slider.min = Math.min(origMin, v);
+    slider.max = Math.max(origMax, v);
+    slider.value = v;
+    fire();
+  });
+  slider.addEventListener("input", function (e) {
+    if (e.isTrusted) box.value = slider.value;
+  });
+})();
+</script>
+
 {% endblock %}

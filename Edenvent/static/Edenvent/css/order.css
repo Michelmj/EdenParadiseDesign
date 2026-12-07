@@ -183,3 +183,13 @@
 
 /*----------------------- SHARE YOUR CART ------------------------*/
 .share-box {display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+
+.guest-box { width: 100%; margin-top: .5rem; padding: .6rem .8rem; border: 1px solid var(--line, #d9d4c5); border-radius: 10px; font: inherit; }
+.vendor-form { display: grid; gap: 1rem; max-width: 640px; margin-top: 1.2rem; }
+.vendor-field { display: grid; gap: .35rem; }
+.vendor-field label { font-weight: 600; }
+.vendor-field input, .vendor-field select, .vendor-field textarea { padding: .65rem .8rem; border: 1px solid var(--line, #d9d4c5); border-radius: 10px; font: inherit; background: #fff; }
+.vendor-field.has-error input, .vendor-field.has-error select, .vendor-field.has-error textarea { border-color: #b3261e; }
+.field-error, .form-error { color: #b3261e; font-size: .9rem; }
+.notice-ok { background: #e7f0e4; border: 1px solid #b9d3b2; padding: .8rem 1rem; border-radius: 10px; }
+.vendor-trap { position: absolute; left: -9999px; height: 0; overflow: hidden; }

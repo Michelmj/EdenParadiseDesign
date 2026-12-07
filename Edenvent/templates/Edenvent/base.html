@@ -27,8 +27,11 @@
       <nav id="mainNav" class="main-nav" aria-label="Main">
         <div class="tablist">
           <a class="tab-btn{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a>
+          <!-- The Two New Tap for the Home Page -->
           <a class="tab-btn{% if request.resolver_match.url_name == 'services' %} active{% endif %}" href="{% url 'services' %}">Rental Items</a>
-          <a class="tab-btn{% if request.resolver_match.url_name == 'pricing' %} active{% endif %}" href="{% url 'pricing' %}">Services</a>
+          <a class="tab-btn{% if request.resolver_match.url_name == 'pricing' or request.resolver_match.url_name == 'planning' or request.resolver_match.url_name == 'vendors' %} active{% endif %}" href="{% url 'pricing' %}">Services &amp; Packages</a>
+
+          <!-- Everything Else Stays the Same -->
           <a class="tab-btn{% if request.resolver_match.url_name == 'testimonial' %} active{% endif %}" href="{% url 'testimonial' %}">Testimonial</a>
           <a class="tab-btn{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'about' %}">About</a>
           <a class="tab-btn{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'contact' %}">Contact Us</a>

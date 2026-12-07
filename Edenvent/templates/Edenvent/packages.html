@@ -1,0 +1,24 @@
+{% extends "Edenvent/base.html" %}
+{% load static %}
+
+{% block title %}Services &amp; Packages{% endblock %}
+
+{% block content %}
+<div class="panel"><div class="container">
+  <h2 class="section-title">Services &amp; Packages</h2>
+  <div class="cat-grid">
+    <a class="cat-card" href="{% url 'planning' %}">
+      <img src="{% static 'Edenvent/images/planning-coordination.png' %}" alt="" onerror="this.style.display='none'">
+      <span class="cat-label">Event Planning &amp; Coordination</span>
+    </a>
+    <a class="cat-card" href="{% url 'services' %}">
+      <img src="{% static 'Edenvent/images/furniture-seating.png' %}" alt="" onerror="this.style.display='none'">
+      <span class="cat-label">Event Rentals &amp; Design</span>
+    </a>
+    <a class="cat-card" href="{% url 'vendors' %}">
+      <img src="{% static 'Edenvent/images/vendor-network.png' %}" alt="" onerror="this.style.display='none'">
+      <span class="cat-label">Vendor Network &amp; Event Support</span>
+    </a>
+  </div>
+</div></div>
+{% endblock %}

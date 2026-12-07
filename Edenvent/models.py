@@ -56,6 +56,23 @@ class Order(models.Model):
         # Changing "Total" to "Subtotal"
         #return f"{self.reference} - {self.name} - ${self.total}"
         return f"{self.reference} - {self.name} - ${self.subtotal}"
+    
+    
+class VendorRequest(models.Model):
+    created = models.DateTimeField(auto_now_add=True)
+    name = models.CharField(max_length=120)
+    email = models.EmailField()
+    phone = models.CharField(max_length=40, blank=True)
+    event_date = models.DateField()
+    vendor_needed = models.CharField(max_length=120)
+    description = models.TextField()
+    inspiration_link = models.URLField(max_length=500, blank=True)
+
+    class Meta:
+        ordering = ["-created"]
+
+    def __str__(self):
+        return f"{self.vendor_needed} for {self.event_date} - {self.name}"
 
 
 
