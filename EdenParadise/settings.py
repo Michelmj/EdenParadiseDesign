@@ -36,7 +36,7 @@ CSRF_TRUSTED_ORIGINS = ["https://web-production-bfab358e.up.railway.app",
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 365
+#SESSION_COOKIE_AGE = 60 * 60 * 24 * 365
 
 # Application definition
 
