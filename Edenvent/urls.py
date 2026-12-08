@@ -45,7 +45,7 @@ urlpatterns = [
     
     # Adding to Testimonial 
      
-    path("testimonial/", views.testimonial, name="testimonial"),
+    path("testimonial/", testimonial_flow.testimonials, name="testimonial"),
     path("testimonial/add/", testimonial_flow.testimonial_add, name="testimonial_add"),
     path("testimonial/<int:pk>/", testimonial_flow.testimonial_detail, name="testimonial_detail"),
     
