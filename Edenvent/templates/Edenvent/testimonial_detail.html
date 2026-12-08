@@ -27,7 +27,17 @@
 
     <h3>Comments</h3>
     {% for c in comments %}
-    <div class="comment"><strong>{{ c.name }}</strong><p>{{ c.message|linebreaksbr }}</p></div>
+    <div class="comment">
+      <strong>{{ c.name }}</strong>
+      <p>{{ c.message|linebreaksbr }}</p>
+      {% if c.can_delete %}
+      <form method="post" action="{% url 'comment_delete' c.pk %}" class="remove-form"
+            onsubmit="return confirm('Remove this comment? This cannot be undone.');">
+        {% csrf_token %}
+        <button type="submit" class="link-danger">Remove comment</button>
+      </form>
+      {% endif %}
+    </div>
     {% empty %}
     <p class="muted">No comments yet.</p>
     {% endfor %}

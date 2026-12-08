@@ -249,3 +249,8 @@
 .show-dots button { width: .6rem; height: .6rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
 .show-dots button.on { background: #fff; }
 .slideshow.single .show-btn, .slideshow.single .show-dots { display: none; }
+
+
+.btn-danger { color: #b3261e; border-color: #b3261e; }
+.remove-form { margin: .8rem 0; }
+.link-danger { background: none; border: 0; padding: 0; margin-top: .4rem; color: #b3261e; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }

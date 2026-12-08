@@ -6,7 +6,7 @@ import logging
 import os
 
 from django import forms
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -48,6 +48,11 @@ def _can_delete(request, t):
     if request.user.is_authenticated and request.user.is_staff:
         return True
     return t.pk in request.session.get("my_testimonials", [])
+
+def _can_delete_comment(request, c):
+    if request.user.is_authenticated and request.user.is_staff:
+        return True
+    return c.pk in request.session.get("my_comments", [])
 
 def _tell_owner(subject, text):
     owner = os.environ.get("OWNER_EMAIL", order_flow.OWNER_EMAIL)
@@ -121,3 +126,15 @@ def testimonial_delete(request, pk):
     request.session["my_testimonials"] = [n for n in request.session.get("my_testimonials", []) if n != pk]
     request.session["testimonial_notice"] = "The testimonial was removed."
     return redirect("testimonial")
+
+
+@require_POST
+def comment_delete(request, pk):
+    c = get_object_or_404(TestimonialComment, pk=pk)
+    if not _can_delete_comment(request, c):
+        return HttpResponseForbidden("You can only remove a comment you wrote.")
+    testimonial_pk = c.testimonial_id
+    c.delete()
+    request.session["my_comments"] = [n for n in request.session.get("my_comments", []) if n != pk]
+    request.session["testimonial_notice"] = "The comment was removed."
+    return redirect("testimonial_detail", pk=testimonial_pk)
