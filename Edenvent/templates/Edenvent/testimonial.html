@@ -1,3 +1,37 @@
+
+{% extends "Edenvent/base.html" %}
+
+{% block title %}Testimonials{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container narrow">
+    <div class="section-head">
+      <h2 class="section-title">What Our Clients Say</h2>
+      {% include "Edenvent/_testimonial_icons.html" %}
+    </div>
+
+    {% if notice %}<p class="notice-ok" role="status">{{ notice }}</p>{% endif %}
+
+    <div class="testimonial-list">
+      {% for t in testimonials %}
+      <a class="testimonial-card" href="{% url 'testimonial_detail' t.pk %}">
+        <blockquote>&ldquo;{{ t.message|truncatechars:220 }}&rdquo;</blockquote>
+        <p><strong>{{ t.name }}</strong>{% if t.event_type %} &middot; {{ t.event_type }}{% endif %}</p>
+        <span class="muted">Open to read more or comment &rarr;</span>
+      </a>
+      {% empty %}
+      <p class="center muted">No testimonials yet. Be the first &mdash; click the add icon above.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+<!--
+
 {% extends "Edenvent/base.html" %}
 {% load static %}
 
@@ -34,3 +68,4 @@
 {% block scripts %}
 <script src="{% static 'Edenvent/js/testimonial.js' %}"></script>
 {% endblock %}
+-->

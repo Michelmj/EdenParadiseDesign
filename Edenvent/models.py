@@ -74,6 +74,34 @@ class VendorRequest(models.Model):
     def __str__(self):
         return f"{self.vendor_needed} for {self.event_date} - {self.name}"
 
+# Adding Testimonial
+
+class Testimonial(models.Model):
+    created = models.DateTimeField(auto_now_add=True)
+    name = models.CharField(max_length=120)
+    event_type = models.CharField(max_length=120, blank=True)
+    message = models.TextField()
+    approved = models.BooleanField(default=False, help_text="Tick to show it on the website.")
+
+    class Meta:
+        ordering = ["-created"]
+
+    def __str__(self):
+        return f"{self.name} - {self.message[:40]}"
+
+
+class TestimonialComment(models.Model):
+    testimonial = models.ForeignKey(Testimonial, on_delete=models.CASCADE, related_name="comments")
+    created = models.DateTimeField(auto_now_add=True)
+    name = models.CharField(max_length=120)
+    message = models.TextField()
+    approved = models.BooleanField(default=False, help_text="Tick to show it on the website.")
+
+    class Meta:
+        ordering = ["created"]
+
+    def __str__(self):
+        return f"{self.name} on #{self.testimonial_id}: {self.message[:40]}"
 
 
 # REPLACE the Order class in Edenvent/models.py with this one, then in Terminal:

@@ -1,0 +1,72 @@
+{% load static %}
+<div class="slideshow" id="slideshow" aria-roledescription="carousel" aria-label="Event highlights">
+  <div class="show-viewport">
+
+    {% comment %}
+    ===== HOW TO PUT IN YOUR OWN SLIDES =====
+    1. Put your photos in  Edenvent/static/Edenvent/images/slideshow/  (for example slide1.jpg).
+    2. Each slide below is one <figure class="show-slide"> ... </figure> block.
+       To use a photo, add this line as the FIRST line inside the figure:
+           <img src="{% static 'Edenvent/images/slideshow/slide1.jpg' %}" alt="Describe the photo">
+    3. Change the words inside <figcaption> to your own caption (or delete the figcaption line).
+    4. Want more slides? Copy a whole <figure> ... </figure> block and paste it under the last one.
+       Want fewer? Delete a whole block. The dots and arrows update by themselves.
+    5. Keep  class="show-slide active"  on the FIRST slide only.
+    Photos work best wide (about 1600 x 700 pixels) and under 400 KB each.
+    ========================================
+    {% endcomment %}
+
+    <figure class="show-slide active show-bg-1">
+      <figcaption>Weddings</figcaption>
+    </figure>
+
+    <figure class="show-slide show-bg-2">
+      <figcaption>Corporate Events</figcaption>
+    </figure>
+
+    <figure class="show-slide show-bg-3">
+      <figcaption>Birthdays &amp; Milestones</figcaption>
+    </figure>
+
+    <figure class="show-slide show-bg-4">
+      <figcaption>Decor &amp; Rentals</figcaption>
+    </figure>
+
+  </div>
+  <button class="show-btn show-prev" type="button" aria-label="Previous slide">&#8249;</button>
+  <button class="show-btn show-next" type="button" aria-label="Next slide">&#8250;</button>
+  <div class="show-dots" role="tablist" aria-label="Choose a slide"></div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("slideshow");
+  if (!root) return;
+  var slides = root.querySelectorAll(".show-slide"), dotsBox = root.querySelector(".show-dots");
+  var AUTO_MS = 5000;                       // seconds between slides, in thousandths (5000 = 5 seconds)
+  var i = 0, timer = null;
+  slides.forEach(function (s, n) {
+    var d = document.createElement("button");
+    d.type = "button"; d.setAttribute("aria-label", "Slide " + (n + 1));
+    d.addEventListener("click", function () { go(n); restart(); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.querySelectorAll("button");
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && slides.length > 1)
+      timer = setInterval(function () { go(i + 1); }, AUTO_MS);
+  }
+  root.querySelector(".show-prev").addEventListener("click", function () { go(i - 1); restart(); });
+  root.querySelector(".show-next").addEventListener("click", function () { go(i + 1); restart(); });
+  root.addEventListener("mouseenter", function () { clearInterval(timer); });
+  root.addEventListener("mouseleave", restart);
+  if (slides.length < 2) root.classList.add("single");
+  go(0); restart();
+})();
+</script>

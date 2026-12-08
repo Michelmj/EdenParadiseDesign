@@ -22,7 +22,7 @@
 
 from django.urls import path
 
-from . import views, order_flow, vendor_flow
+from . import views, order_flow, vendor_flow, testimonial_flow
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -37,15 +37,20 @@ urlpatterns = [
     path("checkout/", order_flow.checkout, name="checkout"),
     path("order/<slug:reference>/", order_flow.order_detail, name="order"),
     
-     # Services & Packages (the old Pricing tab)
+    # Services & Packages (the old Pricing tab)
     
     path("pricing/", vendor_flow.packages, name="pricing"),
     path("pricing/planning/", views.pricing, name="planning"),
     path("pricing/vendors/", vendor_flow.vendors, name="vendors"),
     
-     # Leaving the rest as "VIEWS.py"
+    # Adding to Testimonial 
      
     path("testimonial/", views.testimonial, name="testimonial"),
+    path("testimonial/add/", testimonial_flow.testimonial_add, name="testimonial_add"),
+    path("testimonial/<int:pk>/", testimonial_flow.testimonial_detail, name="testimonial_detail"),
+    
+    # Leaving the rest as "VIEWS.py"
+    
     path("about/", views.about, name="about"),
     path("contact/", views.contact, name="contact"),
     path("faqs/", views.faqs, name="faqs"),

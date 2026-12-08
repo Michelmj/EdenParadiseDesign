@@ -164,6 +164,26 @@ class VendorRequestAdmin(admin.ModelAdmin):
     list_display = ("created", "name", "vendor_needed", "event_date", "email")
     search_fields = ("name", "email", "description")
     
+
+# Adding Testimonial 
+
+from .models import Testimonial, TestimonialComment
+
+
+@admin.register(Testimonial)
+class TestimonialAdmin(admin.ModelAdmin):
+    list_display = ("name", "event_type", "created", "approved")
+    list_editable = ("approved",)
+    list_filter = ("approved",)
+
+
+@admin.register(TestimonialComment)
+class TestimonialCommentAdmin(admin.ModelAdmin):
+    list_display = ("name", "testimonial", "created", "approved")
+    list_editable = ("approved",)
+    list_filter = ("approved",)
+
+    
     
 
 ##################### LAST ADMIN PAGE #######################

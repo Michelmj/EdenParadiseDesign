@@ -1,0 +1,33 @@
+{% extends "Edenvent/base.html" %}
+
+{% block title %}Add a Testimonial{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="container narrow">
+    <div class="section-head">
+      <h2 class="section-title">Add a Testimonial</h2>
+      {% include "Edenvent/_testimonial_icons.html" %}
+    </div>
+
+    <form method="post" class="order-form vendor-form" novalidate>
+      {% csrf_token %}
+      <div class="vendor-trap" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      {% if form.errors %}<p class="form-error" role="alert">Please fix the highlighted fields below.</p>{% endif %}
+      {% for field in form %}
+        {% if field.name != "website" %}
+        <div class="vendor-field{% if field.errors %} has-error{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      {% endfor %}
+      <div class="btn-row"><button class="btn btn-primary" type="submit">Send testimonial</button></div>
+    </form>
+    <p class="muted"><a href="{% url 'testimonial' %}">&larr; Back to testimonials</a></p>
+  </div>
+</div>
+{% endblock %}

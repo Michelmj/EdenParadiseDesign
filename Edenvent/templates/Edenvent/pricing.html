@@ -124,32 +124,53 @@
 {% endblock %}
 
 {% block scripts %}
-
 <script>
 (function () {
-  var slider = document.getElementById("estGuests");
-  if (!slider) return;
-  var origMin = Number(slider.min) || 10, origMax = Number(slider.max) || 500;
+  /* ====== CHANGE THE PRICES HERE ====== */
+  var BASE_FEE = 400;        // starting amount ($)
+  var PER_GUEST = 12;        // added for every guest ($)
+  var MAX_GUESTS = 5000;     // biggest number the box accepts
+  /* ==================================== */
+
+  var type = document.getElementById("estType"),
+      slider = document.getElementById("estGuests"),
+      level = document.getElementById("estLevel"),
+      label = document.getElementById("estGuestsLabel"),
+      result = document.getElementById("estResult");
+  if (!type || !slider || !level || !result) return;
+
+  slider.step = "1";                                   // slider and box now agree on every number
   var box = document.createElement("input");
   box.type = "number"; box.id = "estGuestsBox"; box.className = "guest-box";
-  box.min = "1"; box.max = "5000"; box.step = "1"; box.value = slider.value;
+  box.min = "1"; box.max = String(MAX_GUESTS); box.step = "1"; box.value = slider.value;
   box.setAttribute("aria-label", "Number of guests");
   slider.insertAdjacentElement("afterend", box);
 
-  function fire() { slider.dispatchEvent(new Event("input", { bubbles: true })); }
-  box.addEventListener("input", function () {
+  var guests = parseInt(slider.value, 10) || 100;
+
+  function update() {
+    if (label) label.textContent = guests;
+    var total = (BASE_FEE + guests * PER_GUEST) * parseFloat(type.value) * parseFloat(level.value);
+    result.textContent = "$" + (Math.round(total / 10) * 10).toLocaleString("en-US");
+  }
+
+  slider.addEventListener("input", function () {       // slider moved -> box follows
+    guests = parseInt(slider.value, 10);
+    box.value = guests;
+    update();
+  });
+  box.addEventListener("input", function () {          // number typed -> slider follows
     var v = parseInt(box.value, 10);
     if (!v || v < 1) return;
-    v = Math.min(v, 5000);
-    slider.min = Math.min(origMin, v);
-    slider.max = Math.max(origMax, v);
-    slider.value = v;
-    fire();
+    guests = Math.min(v, MAX_GUESTS);
+    slider.value = Math.min(guests, Number(slider.max));   // past the slider's end it just stays at the end
+    update();
   });
-  slider.addEventListener("input", function (e) {
-    if (e.isTrusted) box.value = slider.value;
-  });
+  box.addEventListener("blur", function () { box.value = guests; });
+  type.addEventListener("input", update);
+  level.addEventListener("input", update);
+  update();
 })();
 </script>
-
 {% endblock %}
+
