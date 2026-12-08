@@ -48,6 +48,7 @@ urlpatterns = [
     path("testimonial/", testimonial_flow.testimonials, name="testimonial"),
     path("testimonial/add/", testimonial_flow.testimonial_add, name="testimonial_add"),
     path("testimonial/<int:pk>/", testimonial_flow.testimonial_detail, name="testimonial_detail"),
+    path("testimonial/<int:pk>/delete", testimonial_flow.testimonial_delete, name="testimonial_delete"),
     
     # Leaving the rest as "VIEWS.py"
     

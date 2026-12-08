@@ -17,6 +17,14 @@
       <figcaption><strong>{{ t.name }}</strong>{% if t.event_type %} &middot; {{ t.event_type }}{% endif %}</figcaption>
     </figure>
 
+    {% if can_delete %}
+    <form method="post" action="{% url 'testimonial_delete' t.pk %}" class="remove-form"
+          onsubmit="return confirm('Remove this testimonial? This cannot be undone.');">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-ghost btn-danger">Remove this testimonial</button>
+    </form>
+    {% endif %}
+
     <h3>Comments</h3>
     {% for c in comments %}
     <div class="comment"><strong>{{ c.name }}</strong><p>{{ c.message|linebreaksbr }}</p></div>

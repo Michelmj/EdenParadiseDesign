@@ -6,7 +6,9 @@ import logging
 import os
 
 from django import forms
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from . import order_flow
 from .models import Testimonial, TestimonialComment
@@ -39,6 +41,13 @@ class CommentForm(forms.ModelForm):
         labels = {"name": "Your name", "message": "Your comment"}
         widgets = {"message": forms.Textarea(attrs={"rows": 4})}
 
+# Adding a delete option
+
+def _can_delete(request, t):
+    """The person who wrote it (this browser) or a logged-in admin."""
+    if request.user.is_authenticated and request.user.is_staff:
+        return True
+    return t.pk in request.session.get("my_testimonials", [])
 
 def _tell_owner(subject, text):
     owner = os.environ.get("OWNER_EMAIL", order_flow.OWNER_EMAIL)
@@ -99,3 +108,16 @@ def testimonial_detail(request, pk):
     return render(request, "Edenvent/testimonial_detail.html",
                   {"t": t, "comments": t.comments.filter(approved=True), "form": form,
                    "can_comment": True, "notice": request.session.pop("testimonial_notice", "")})
+
+
+# Adding a required post
+
+@require_POST
+def testimonial_delete(request, pk):
+    t = get_object_or_404(Testimonial, pk=pk)
+    if not _can_delete(request, t):
+        return HttpResponseForbidden("You can only remove a testimonial you wrote.")
+    t.delete()
+    request.session["my_testimonials"] = [n for n in request.session.get("my_testimonials", []) if n != pk]
+    request.session["testimonial_notice"] = "The testimonial was removed."
+    return redirect("testimonial")
