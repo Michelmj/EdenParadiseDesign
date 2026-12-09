@@ -36,7 +36,7 @@
           <a class="tab-btn{% if request.resolver_match.url_name == 'about' %} active{% endif %}" href="{% url 'about' %}">About</a>
           <a class="tab-btn{% if request.resolver_match.url_name == 'contact' %} active{% endif %}" href="{% url 'contact' %}">Contact Us</a>
           <a class="tab-btn{% if request.resolver_match.url_name == 'faqs' %} active{% endif %}" href="{% url 'faqs' %}">FAQs</a>
-          <a class="tab-btn{% if request.resolver_match.url_name == 'builders' %} active{% endif %}" href="{% url 'builders' %}">Legal &amp; Administrative Builders</a>
+          {% comment %} <a class="tab-btn{% if request.resolver_match.url_name == 'builders' %} active{% endif %}" href="{% url 'builders' %}">Legal &amp; Administrative Builders</a> {% endcomment %}
         </div>
       </nav>
 
