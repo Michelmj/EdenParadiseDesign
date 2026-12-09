@@ -50,10 +50,10 @@ def _can_delete(request, t):
     return t.pk in request.session.get("my_testimonials", [])
 
 
-def _can_delete_comment(request, c):
-    if request.user.is_authenticated and request.user.is_staff:
-        return True
-    return c.pk in request.session.get("my_comments", [])
+# def _can_delete_comment(request, c):
+#     if request.user.is_authenticated and request.user.is_staff:
+#         return True
+#     return c.pk in request.session.get("my_comments", [])
 
 
 def _tell_owner(subject, text):
