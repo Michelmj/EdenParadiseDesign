@@ -54,56 +54,85 @@ TAX_DELIVERY = True
 ITEMS = [
      ####################### - FURNITURRE & SEATING - ############################
     {"name": "Chiavary Chairs", "category": "Furniture & Seating", "price": 5,
-     "image": "Chiavary Chairs.png", "desc": "Choose the Chair that fits your event.",
+     "image": "Furniture & Seating/Chiavary Chairs.png", "desc": "Choose the Chair that fits your event.",
      "options": [
-         {"name": "Gold Chiavari Chair", "price": 5, "image": "Gold Chiavary.png", "desc": "Elegant gold chairs with cushions."}, 
-         {"name": "Silver Chiavari Chair", "price": 4, "image": "Silver Chiavary.png", "desc": "Elegant silver chairs with cushions."}]},
+         {"name": "Gold Chiavari Chair", "price": 5, "image": "Furniture & Seating/Gold Chiavary.png", 
+          "desc": "Elegant gold chairs with cushions."}, 
+         {"name": "Silver Chiavari Chair", "price": 4, "image": "Furniture & Seating/Silver Chiavary.png", 
+          "desc": "Elegant silver chairs with cushions."}]},
+    
     {"name": "Round Folding Tables", "price": 15, "category": "Furniture & Seating",
-     "image": "Round Folding Tables.png", "desc": "60-inch round tables, seat 8 to 10 guests."},
-    {"name": "Cocktail Folding Tables", "price": 10, "category": "Furniture & Seating", "image": "Cocktail Folding Tables.png"},
-    {"name": "White Folding Chairs", "price": 2.5, "category": "Furniture & Seating", "image": "White Folding Chairs.png"},
-    {"name": "White Folding Tables", "price": 10, "category": "Furniture & Seating", "image": "White Folding Tables.png"},
+     "image": "Furniture & Seating/Round Folding Tables.png", "desc": "60-inch round tables, seat 8 to 10 guests."},
+    
+    {"name": "Cocktail Folding Tables", "price": 10, "category": "Furniture & Seating", 
+     "image": "Furniture & Seating/Cocktail Folding Tables.png"},
+    
+    {"name": "White Folding Chairs", "price": 2.5, "category": "Furniture & Seating", "image": "Furniture & Seating/White Folding Chairs.png"},
+    {"name": "White Folding Tables", "price": 10, "category": "Furniture & Seating", "image": "Furniture & Seating/White Folding Tables.png"},
     
      ####################### - CENTERPIECES & CANDLE HOLDERS - ############################
     
-    {"name": "Clear Tower Vase", "category": "Centerpieces & Candle Holders", "price": 5, "image": "Clear Tower Vase.png"},
-    {"name": "Glass Hurricane", "price": 6, "category": "Centerpieces & Candle Holders", "image": "Glass Hurricane.png"},
+    {"name": "Clear Tower Vase", "category": "Centerpieces & Candle Holders", "price": 5, 
+     "image": "Centerpieces & Candle Holders/Clear Tower Vase.png"},
+    
+    {"name": "Glass Hurricane", "price": 6, "category": "Centerpieces & Candle Holders", 
+     "image": "Centerpieces & Candle Holders/Glass Hurricane.png"},
+    
     {"name": "Glass Tealight Candle Holder", "price": 0.25, "category": "Centerpieces & Candle Holders",
-     "image": "Glass Tealight Candle Holder.png"},
-    {"name": "High Clear Vase", "price": 5, "category": "Centerpieces & Candle Holders", "image": "High Clear Vase.png"},
+     "image": "Centerpieces & Candle Holders/Glass Tealight Candle Holder.png"},
+    
+    {"name": "High Clear Vase", "price": 5, "category": "Centerpieces & Candle Holders", 
+     "image": "Centerpieces & Candle Holders/High Clear Vase.png"},
+    
     {"name": "Taper Clear Candlestick Holders", "price": 2, "category": "Centerpieces & Candle Holders", 
-     "image": "Taper Clear Candlestick Holders.png"},
-    {"name": "Clear Tower Vase", "category": "Centerpieces & Candle Holders", "price": 5, "image": "Clear Tower Vase.png",
+     "image": "Centerpieces & Candle Holders/Taper Clear Candlestick Holders.png"},
+    
+    {"name": "Clear Tower Vase", "category": "Centerpieces & Candle Holders", "price": 5, 
+     "image": "Centerpieces & Candle Holders/Clear Tower Vase.png",
      "options": [
-         {"name": "Flat Bottom Lamp", "category": "Centerpieces & Candle Holders", "price": 5, "image": "Clear Tower Vase.png"},
+         {"name": "Flat Bottom Lamp", "category": "Centerpieces & Candle Holders", "price": 5, 
+          "image": "Centerpieces & Candle Holders/Clear Tower Vase.png"},
          ]},
     
     ####################### - TABLEWARE & DRINKWARE - ############################
     
-    {"name": "Cream Buffet Plates", "category": "Tableware & Drinkware", "price": 1, "image": "Cream Buffet Plates.png",
+    {"name": "Cream Buffet Plates", "category": "Tableware & Drinkware", "price": 1, "image": "Tableware & Drinkware/Cream Buffet Plates.png",
      "options":[
-        {"name": "Oval Cream Buffet Plates", "price": 1, "image": "Oval Cream Buffet Plates.png"},
-        {"name": "Round Cream Buffet Plates", "price": 1, "image": "Round Cream Buffet Plates.png"}]},
-    {"name": "Drink Dispenser", "price": 15, "category": "Tableware & Drinkware", "image": "Drink Dispenser.png",
+        {"name": "Oval Cream Buffet Plates", "price": 1, "image": "Tableware & Drinkware/Oval Cream Buffet Plates.png"},
+        {"name": "Round Cream Buffet Plates", "price": 1, "image": "Tableware & Drinkware/Round Cream Buffet Plates.png"}]},
+    
+    {"name": "Drink Dispenser", "price": 15, "category": "Tableware & Drinkware", "image": "Tableware & Drinkware/Drink Dispenser.png",
      "options": [
-         {"name": "Blue Drink Dispenser Glasses", "price": 15, "image": "Blue Drink Dispenser Glasses.png"},
-         {"name": "Pink Drink Dispenser Glasses", "price": 15, "image": "Pink Drink Dispenser Glasses.png"}]},
+         {"name": "Blue Drink Dispenser Glasses", "price": 15, "image": "Tableware & Drinkware/Blue Drink Dispenser Glasses.png"},
+         {"name": "Pink Drink Dispenser Glasses", "price": 15, "image": "Tableware & Drinkware/Pink Drink Dispenser Glasses.png"}]},
+    
     {"name": "Glass Beverage Dispenser with Metal Stand", "category": "Tableware & Drinkware", "price": 15,
-     "image": "Glass Beverage Dispenser with Metal Stand.png"},
+     "image": "Tableware & Drinkware/Glass Beverage Dispenser with Metal Stand.png"},
+    
      {"name": "Glass Bud Vase Set of 30", "category": "Tableware & Drinkware", "price": 20,
-    "image": "Glass Bud Vase Set of 30.png"},
-    {"name": "Pink Glass Pitcher", "category": "Tableware & Drinkware", "price": 10, "image": "Pink Glass Pitcher.png"},
-    {"name": "Plastic Wine Glasses", "price": 0.5, "category": "Tableware & Drinkware", "image": "Plastic Wine Glasses.png",
+    "image": "Tableware & Drinkware/Glass Bud Vase Set of 30.png"},
+     
+    {"name": "Pink Glass Pitcher", "category": "Tableware & Drinkware", "price": 10, 
+     "image": "Tableware & Drinkware/Pink Glass Pitcher.png"},
+    
+    {"name": "Plastic Wine Glasses", "price": 0.5, "category": "Tableware & Drinkware", 
+     "image": "Tableware & Drinkware/Plastic Wine Glasses.png",
      "options": [
-         {"name": "Blue Plastic Wine Glasses", "price": 0.5, "image": "Blue Plastic Wine Glasses.png"},
-         {"name": "Pink Plastic Wine Glasses", "price": 0.5, "image": "Pink Plastic Wine Glasses.png"}]},
-    {"name": "Round Beaded Charger Plate", "price": 0.5, "category": "Tableware & Drinkware", "image": "Round Beaded Charger Plate.png",
+         {"name": "Blue Plastic Wine Glasses", "price": 0.5, "image": "Tableware & Drinkware/Blue Plastic Wine Glasses.png"},
+         
+         {"name": "Pink Plastic Wine Glasses", "price": 0.5, "image": "Tableware & Drinkware/Pink Plastic Wine Glasses.png"}]},
+    
+    {"name": "Round Beaded Charger Plate", "price": 0.5, "category": "Tableware & Drinkware", 
+     "image": "Tableware & Drinkware/Round Beaded Charger Plate.png",
      "options": [
-              {"name": "Gold Round Beaded Rim Plastic Charger Plate", "price": 0.5, "image": "Gold Round Beaded Rim Plastic Charger Plate.png"},
-              {"name": "Silver Round Beaded Rim Plastic Charger Plate", "price": 0.5, "image": "Silver Round Beaded Rim Plastic Charger Plate.png"}]},
-    {"name": "Vardagendlass", "category": "Tableware & Drinkware", "price": 0.7, "image": "Vardagendlass.png"},
-    {"name": "Champagne Flute", "price": 0.89, "category": "Tableware & Drinkware", "image": "Champagne Flute.png"},
-    {"name": "Water Goblet", "category": "Tableware & Drinkware", "price": 0.89, "image": "Water Goblet.png"},
+              {"name": "Gold Round Beaded Rim Plastic Charger Plate", "price": 0.5,
+               "image": "Tableware & Drinkware/Gold Round Beaded Rim Plastic Charger Plate.png"},
+              {"name": "Silver Round Beaded Rim Plastic Charger Plate", "price": 0.5, 
+               "image": "Tableware & Drinkware/Silver Round Beaded Rim Plastic Charger Plate.png"}]},
+    
+    {"name": "Vardagendlass", "category": "Tableware & Drinkware", "price": 0.7, "image": "Tableware & Drinkware/Vardagendlass.png"},
+    {"name": "Champagne Flute", "price": 0.89, "category": "Tableware & Drinkware", "image": "Tableware & Drinkware/Champagne Flute.png"},
+    {"name": "Water Goblet", "category": "Tableware & Drinkware", "price": 0.89, "image": "Tableware & Drinkware/Water Goblet.png"},
     
      # {"name": "Event Tent 20x20", "price": 275.00, "unit": "per event",
         #  "image": "tent.svg", "desc": "Weatherproof tent with setup and takedown."},
