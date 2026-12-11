@@ -160,9 +160,9 @@ def testimonial(request):
     return render(request, 'Edenvent/testimonial.html')
 
 CATEGORY_IMAGES = {
-    "Furniture & Seating": "furniture-seating.png",
-    "Tableware & Drinkware": "tableware-drinkware.png",
-    "Centerpieces & Candle Holders": "centerpieces-candle-holders.png",
+    "Furniture & Seating": "Furniture & Seating/furniture-seating.png",
+    "Tableware & Drinkware": "Tableware & Drinkware/tableware-drinkware.png",
+    "Centerpieces & Candle Holders": "Centerpieces & Candle Holders/centerpieces-candle-holders.png",
 }
 
 #  C. REPLACING 3-line loop that makes slugs ("for _item in ITEMS: ...")
